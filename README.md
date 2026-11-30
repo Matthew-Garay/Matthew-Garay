@@ -10,7 +10,6 @@
 <a href="https://github.com/Matthew-Garay/WeftScan" title="06. WeftScan"><img align="top" src="assets/pista-06.svg" width="100%" alt="06. WeftScan: escáner de red y auditoría de seguridad para Windows. Python. Activo."/></a>
 <img align="top" src="assets/barra.svg" width="100%" alt="Reproduciendo: WeftScan"/>
 <img align="top" src="assets/discografia.svg" width="100%" alt="Discografía: álbumes por área de trabajo"/>
-<a href="https://github.com/Matthew-Garay/Adobe-Genuine-Service-AGS-Alert/releases/tag/v1.0"><img align="top" src="assets/lanzamiento.svg" width="100%" alt="Nuevo lanzamiento: Adobe Genuine Service Blocker v1.0"/></a>
 <img align="top" src="assets/creditos.svg" width="100%" alt="Créditos: producido por Matthew Garay; backend y bases de datos; frontend y UI; infraestructura y soporte TI."/>
 <img align="top" src="assets/tecnologias.svg" width="100%" alt="Tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML5, CSS3, MySQL, SQL Server, Linux, Windows, Git, PHP, GitHub, TeamViewer"/>
 <br/>
