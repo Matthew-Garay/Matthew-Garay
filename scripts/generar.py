@@ -533,6 +533,21 @@ def svg_seccion(titulo, subtitulo=""):
     return svg(W, H, "".join(p), titulo)
 
 
+def svg_contacto_encabezado():
+    W, H = 880, 70
+    p = [txt(32, 44, "Contacto", R_FG, 24, 800, extra='letter-spacing="-.5"'),
+         txt(W - 32, 44, "Escríbeme o revisa mi trabajo", R_SUB, 13.5, extra='text-anchor="end"')]
+    return svg(W, H, "".join(p), "Contacto")
+
+
+def svg_contacto_tile(etiqueta_accesible, fondo, letra, color_letra, texto):
+    W, H = 200, 200
+    p = [f'<rect x="8" y="8" width="184" height="184" rx="20" fill="{fondo}"/>',
+         txt(W / 2, 128, letra, color_letra, 96, 800, extra='text-anchor="middle"'),
+         txt(W / 2, 182, texto, R_FG, 15, 600, extra='text-anchor="middle"')]
+    return svg(W, H, "".join(p), etiqueta_accesible)
+
+
 def svg_creditos():
     W = 880
     grupos = [
@@ -612,6 +627,9 @@ def main():
     for i, pista in enumerate(PISTAS, 1):
         (SALIDA / f"pista-{i:02d}.svg").write_text(svg_pista(i, pista, repos.get(pista[0], {})), encoding="utf-8")
     (SALIDA / "resumen.svg").write_text(svg_resumen(d), encoding="utf-8")
+    (SALIDA / "contacto.svg").write_text(svg_contacto_encabezado(), encoding="utf-8")
+    (SALIDA / "contacto-correo.svg").write_text(svg_contacto_tile("Correo", "#EA4335", "M", "#FFFFFF", "Correo"), encoding="utf-8")
+    (SALIDA / "contacto-linkedin.svg").write_text(svg_contacto_tile("LinkedIn", "#0A66C2", "in", "#FFFFFF", "LinkedIn"), encoding="utf-8")
     print("listo:", d["commits_anio"], "commits,", d["contribuciones"], "contribuciones,", len(repos), "repos")
 
 
