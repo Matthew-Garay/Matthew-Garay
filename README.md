@@ -17,10 +17,9 @@
 <a href="https://github.com/Matthew-Garay?tab=repositories" title="Redes"><img align="top" src="assets/album-5.svg" width="49%" alt="Redes. Cableado, VLAN y subneteo. 2026."/></a>
 <a href="https://github.com/Matthew-Garay/WeftScan" title="Seguridad"><img align="top" src="assets/album-6.svg" width="49%" alt="Seguridad. Escáner y auditoría de puertos. 2026."/></a>
 <img align="top" src="assets/creditos.svg" width="100%" alt="Créditos: producido por Matthew Garay; backend y bases de datos; frontend y UI; infraestructura y soporte TI."/>
-<img align="top" src="https://skillicons.dev/icons?i=java,nodejs,python,c,cs,powershell,react,ts,html,css,mysql,linux,windows,git,php,github&perline=16" width="600" alt="Tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML/CSS, MySQL, Linux, Windows, Git, PHP, GitHub"/>
-<img align="top" src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"/> <img align="top" src="https://img.shields.io/badge/TeamViewer-0E61C5?style=flat-square&logo=teamviewer&logoColor=white" alt="TeamViewer"/>
+<img align="top" src="assets/tecnologias.svg" width="100%" alt="Tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML/CSS, MySQL, SQL Server, Linux, Windows, Git, PHP, GitHub, TeamViewer"/>
 <img align="top" src="assets/resumen.svg" width="100%" alt="Un año en GitHub: commits, contribuciones, racha y lenguajes"/>
 <img align="top" src="assets/contacto.svg" width="100%" alt="Contacto"/>
-<a href="mailto:1911.garay.perez@gmail.com" title="Correo"><img align="top" src="assets/contacto-correo.svg" width="160" alt="Correo"/></a>
-<a href="https://linkedin.com/in/matthewgarayperez" title="LinkedIn"><img align="top" src="assets/contacto-linkedin.svg" width="160" alt="LinkedIn"/></a>
+<a href="mailto:1911.garay.perez@gmail.com" title="Correo"><img align="top" src="assets/contacto-correo.svg" width="49%" alt="Correo"/></a>
+<a href="https://linkedin.com/in/matthewgarayperez" title="LinkedIn"><img align="top" src="assets/contacto-linkedin.svg" width="49%" alt="LinkedIn"/></a>
 </p>

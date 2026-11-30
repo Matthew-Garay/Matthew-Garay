@@ -540,13 +540,30 @@ def svg_contacto_encabezado():
     return svg(W, H, "".join(p), "Contacto")
 
 
-def svg_contacto_tile(etiqueta_accesible, fondo, letra, color_letra, texto):
-    W, H = 200, 200
-    p = [f'<rect x="8" y="8" width="184" height="184" rx="20" fill="{fondo}"/>',
-         txt(W / 2, 128, letra, color_letra, 96, 800, extra='text-anchor="middle"'),
-         txt(W / 2, 182, texto, R_FG, 15, 600, extra='text-anchor="middle"')]
-    return svg(W, H, "".join(p), etiqueta_accesible)
+def svg_contacto_columna(etiqueta, valor):
+    W, H = 432, 96
+    p = [txt(24, 40, etiqueta, R_VERDE, 15, 700),
+         txt(24, 66, valor, R_FG, 14, 500)]
+    return svg(W, H, "".join(p), f"{etiqueta}: {valor}")
 
+
+TECNOLOGIAS_CHIPS = ["Java", "Node.js", "Python", "C", "C#", "PowerShell", "React", "TypeScript", "HTML/CSS",
+                     "MySQL", "SQL Server", "Linux", "Windows", "Git", "PHP", "GitHub", "TeamViewer"]
+
+
+def svg_tecnologias():
+    W = 880
+    p = [txt(32, 50, "Tecnologías", R_FG, 24, 800, extra='letter-spacing="-.5"')]
+    x, y = 32, 84
+    for nombre in TECNOLOGIAS_CHIPS:
+        ancho = len(nombre) * 8.2 + 32
+        if x + ancho > W - 32:
+            x, y = 32, y + 42
+        p.append(f'<rect x="{x:.1f}" y="{y}" width="{ancho:.0f}" height="30" rx="15" fill="{R_PANEL}" stroke="{R_LINEA}"/>')
+        p.append(txt(x + ancho / 2, y + 20, nombre, R_FG, 13, 600, extra='text-anchor="middle"'))
+        x += ancho + 10
+    H = int(y + 30 + 24)
+    return svg(W, H, f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>' + "".join(p), "Tecnologías")
 
 def svg_creditos():
     W = 880
@@ -628,8 +645,9 @@ def main():
         (SALIDA / f"pista-{i:02d}.svg").write_text(svg_pista(i, pista, repos.get(pista[0], {})), encoding="utf-8")
     (SALIDA / "resumen.svg").write_text(svg_resumen(d), encoding="utf-8")
     (SALIDA / "contacto.svg").write_text(svg_contacto_encabezado(), encoding="utf-8")
-    (SALIDA / "contacto-correo.svg").write_text(svg_contacto_tile("Correo", "#EA4335", "M", "#FFFFFF", "Correo"), encoding="utf-8")
-    (SALIDA / "contacto-linkedin.svg").write_text(svg_contacto_tile("LinkedIn", "#0A66C2", "in", "#FFFFFF", "LinkedIn"), encoding="utf-8")
+    (SALIDA / "contacto-correo.svg").write_text(svg_contacto_columna("Correo", "1911.garay.perez@gmail.com"), encoding="utf-8")
+    (SALIDA / "contacto-linkedin.svg").write_text(svg_contacto_columna("LinkedIn", "linkedin.com/in/matthewgarayperez"), encoding="utf-8")
+    (SALIDA / "tecnologias.svg").write_text(svg_tecnologias(), encoding="utf-8")
     print("listo:", d["commits_anio"], "commits,", d["contribuciones"], "contribuciones,", len(repos), "repos")
 
 
