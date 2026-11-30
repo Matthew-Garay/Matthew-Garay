@@ -43,17 +43,17 @@ AREAS = {
 
 # repo, título, descripción corta, área, tecnologías, estado, icono, colores de portada
 PISTAS = [
-    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service de forma reversible",
+    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service sin avisos",
      "Mantenimiento", "PowerShell", "activo", "llave-cifrado", ("#B45309", "#3B1D05")),
-    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC 2024, 2021, 2019 y 2016 con un solo comando",
+    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando",
      "Soporte técnico", "PowerShell", "release", "descarga", ("#B91C1C", "#3A0A0A")),
-    ("MG-Toolkit", "MG Toolkit", "Limpieza, optimización y reparación de Windows 10 y 11",
+    ("MG-Toolkit", "MG Toolkit", "Limpieza y reparación de Windows 10 y 11",
      "Mantenimiento", "Batchfile", "release", "llave", ("#EA580C", "#431407")),
-    ("Precision-Truck-Parts---Help-Desk", "Precision HelpDesk", "Mesa de ayuda e inventario de TI, en prueba piloto",
+    ("Precision-Truck-Parts---Help-Desk", "Precision HelpDesk", "Mesa de ayuda e inventario de TI",
      "Bases de datos", "React, Node.js, MySQL", "piloto", "ticket", ("#1D4ED8", "#0B1E4A")),
-    ("qr-studio", "QR Studio", "Generador de QR con logo, patrones y degradados",
+    ("qr-studio", "QR Studio", "Generador de QR con logo y colores",
      "Programación", "JavaScript", "demo", "codigo", ("#16A34A", "#052E16")),
-    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad para Windows",
+    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad",
      "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
 ]
 
