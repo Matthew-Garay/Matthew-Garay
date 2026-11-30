@@ -18,7 +18,11 @@
 <a href="https://github.com/Matthew-Garay/WeftScan" title="Seguridad"><img align="top" src="assets/album-6.svg" width="49%" alt="Seguridad. Escáner y auditoría de puertos. 2026."/></a>
 <img align="top" src="assets/creditos.svg" width="100%" alt="Créditos: producido por Matthew Garay; backend y bases de datos; frontend y UI; infraestructura y soporte TI."/>
 <img align="top" src="assets/tecnologias.svg" width="100%" alt="Tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML/CSS, MySQL, SQL Server, Linux, Windows, Git, PHP, GitHub, TeamViewer"/>
+<img align="top" src="https://skillicons.dev/icons?i=java,nodejs,python,c,cs,powershell,react,ts,html,css,mysql,mssql,linux,windows,git,php,github&perline=9" width="100%" alt="Logos de tecnologías"/>
 <img align="top" src="assets/resumen.svg" width="100%" alt="Un año en GitHub: commits, contribuciones, racha y lenguajes"/>
+<img align="top" src="https://github-readme-stats.vercel.app/api?username=Matthew-Garay&show_icons=true&theme=dark&hide_border=true" width="49%" alt="Métricas de commits y contribuciones"/>
+<img align="top" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Matthew-Garay&layout=compact&langs_count=6&theme=dark&hide_border=true" width="49%" alt="Lenguajes más usados"/>
+<img align="top" src="https://github-readme-streak-stats.herokuapp.com/?user=Matthew-Garay&theme=dark&hide_border=true" width="49%" alt="Racha de contribuciones"/>
 <img align="top" src="assets/contacto.svg" width="100%" alt="Contacto"/>
 <a href="mailto:1911.garay.perez@gmail.com" title="Correo"><img align="top" src="assets/contacto-correo.svg" width="49%" alt="Correo"/></a>
 <a href="https://linkedin.com/in/matthewgarayperez" title="LinkedIn"><img align="top" src="assets/contacto-linkedin.svg" width="49%" alt="LinkedIn"/></a>
