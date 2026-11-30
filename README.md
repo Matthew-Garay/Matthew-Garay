@@ -16,7 +16,5 @@
 <br/>
 <br/>
 <img align="top" src="assets/resumen.svg" width="100%" alt="Un año en GitHub: commits, contribuciones, racha y lenguajes"/>
-<img align="top" src="assets/contacto.svg" width="100%" alt="Contacto"/>
-<a href="mailto:1911.garay.perez@gmail.com" title="Correo"><img align="top" src="assets/contacto-correo.svg" width="48%" alt="Correo"/></a>
-<a href="https://linkedin.com/in/matthewgarayperez" title="LinkedIn"><img align="top" src="assets/contacto-linkedin.svg" width="48%" alt="LinkedIn"/></a>
+<a href="mailto:1911.garay.perez@gmail.com" title="Correo"><img align="top" src="assets/contacto-correo.svg" width="50%" alt="Correo"/></a><a href="https://linkedin.com/in/matthewgarayperez" title="LinkedIn"><img align="top" src="assets/contacto-linkedin.svg" width="50%" alt="LinkedIn"/></a>
 </p>
