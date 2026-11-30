@@ -8,7 +8,7 @@
 <a href="https://github.com/Matthew-Garay/Precision-Truck-Parts---Help-Desk" title="04. Precision HelpDesk"><img align="top" src="assets/pista-04.svg" width="100%" alt="04. Precision HelpDesk: mesa de ayuda e inventario de TI. React, Node.js, MySQL. En prueba piloto."/></a>
 <a href="https://github.com/Matthew-Garay/qr-studio" title="05. QR Studio"><img align="top" src="assets/pista-05.svg" width="100%" alt="05. QR Studio: generador de QR con logo, patrones y degradados. JavaScript. Demo."/></a>
 <a href="https://github.com/Matthew-Garay/WeftScan" title="06. WeftScan"><img align="top" src="assets/pista-06.svg" width="100%" alt="06. WeftScan: escáner de red y auditoría de seguridad para Windows. Python. Activo."/></a>
-<img align="top" src="assets/barra.svg" width="100%" alt="Reproduciendo: Proyectos de Matthew Garay"/>
+<img align="top" src="assets/barra.svg" width="100%" alt="Reproduciendo: WeftScan"/>
 <img align="top" src="assets/discografia.svg" width="100%" alt="Discografía: álbumes por área de trabajo"/>
 <a href="https://github.com/Matthew-Garay/MG-Toolkit" title="Mantenimiento"><img align="top" src="assets/album-1.svg" width="49%" alt="Mantenimiento. CLI Utility. 2026."/></a>
 <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" title="Soporte técnico"><img align="top" src="assets/album-2.svg" width="49%" alt="Soporte técnico. CLI Utility (PowerShell). 2026."/></a>

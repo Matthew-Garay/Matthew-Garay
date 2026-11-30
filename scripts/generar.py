@@ -595,9 +595,9 @@ def svg_barra(n_proyectos, total_commits):
     W, H = 880, 88
     p = [f'<rect width="{W}" height="{H}" rx="12" fill="#000"/>',
          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="#282828"/>']
-    for i, (_, icono, colores, _) in enumerate(ALBUMES):
-        p.append(portada(18 + (i % 2) * 28, 16 + (i // 2) * 28, 28, icono, colores, f"bar{i}", 0))
-    p.append(txt(88, 40, "Proyectos", R_FG, 14, 600))
+    # Reproduce WeftScan: portada del proyecto y su nombre
+    p.append(portada(18, 14, 60, "radar", ("#0F766E", "#062925"), "bar0", 6))
+    p.append(txt(88, 40, "WeftScan", R_FG, 14, 600))
     p.append(txt(88, 60, "Reproduciendo ahora", R_SUB, 12.5))
     p.append(f'<path d="M190 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
     cx = W / 2
@@ -609,7 +609,6 @@ def svg_barra(n_proyectos, total_commits):
     p.append(f'<circle cx="{cx}" cy="32" r="16" fill="#fff"/><path d="M{cx - 5} 25v14M{cx + 5} 25v14" '
              f'stroke="#000" stroke-width="3.2" stroke-linecap="round"/>')
     bx, bw = cx - 170, 340
-    p.append(txt(bx - 12, 68, f"{n_proyectos} proyectos", R_SUB, 11, extra='text-anchor="end"'))
     p.append(f'<rect x="{bx}" y="62" width="{bw}" height="4" rx="2" fill="#4D4D4D"/>')
     p.append(f'<rect class="avance" x="{bx}" y="62" width="{bw}" height="4" rx="2" fill="#fff"/>')
     p.append(txt(bx + bw + 12, 68, f"{total_commits} commits", R_SUB, 11))
