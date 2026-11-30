@@ -581,7 +581,7 @@ def svg_barra(n_proyectos, total_commits):
     for i, (_, icono, colores, _) in enumerate(ALBUMES):
         p.append(portada(18 + (i % 2) * 28, 16 + (i // 2) * 28, 28, icono, colores, f"bar{i}", 0))
     p.append(txt(88, 40, "Proyectos", R_FG, 14, 600))
-    p.append(txt(88, 60, "Reproduciendo • Matthew Garay", R_SUB, 12.5))
+    p.append(txt(88, 60, "Reproduciendo ahora", R_SUB, 12.5))
     p.append(f'<path d="M190 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
     cx = W / 2
     p.append(f'<g stroke="{R_SUB}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">'
