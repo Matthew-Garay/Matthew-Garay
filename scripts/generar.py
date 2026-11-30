@@ -43,16 +43,18 @@ AREAS = {
 
 # repo, título, descripción corta, área, tecnologías, estado, icono, colores de portada
 PISTAS = [
-    ("Precision-Truck-Parts---Help-Desk", "Precision HelpDesk", "Mesa de ayuda e inventario de TI",
-     "Bases de datos", "React, Node.js, MySQL", "piloto", "ticket", ("#1D4ED8", "#0B1E4A")),
-    ("IP-Scanner", "IP Inspector", "Escáner de red y puertos con interfaz gráfica",
-     "Redes", "Python, CustomTkinter", "release", "radar", ("#0F766E", "#062925")),
-    ("Cerberus", "Cerberus", "HR & Biometric System: nómina y asistencia",
-     "Bases de datos", "VB.NET, MySQL, SQL Server", "activo", "monitor", ("#7C3AED", "#24104A")),
-    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando",
-     "Soporte técnico", "PowerShell, HTML", "release", "descarga", ("#B91C1C", "#3A0A0A")),
     ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service de forma reversible",
      "Mantenimiento", "PowerShell", "activo", "llave-cifrado", ("#B45309", "#3B1D05")),
+    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC 2024, 2021, 2019 y 2016 con un solo comando",
+     "Soporte técnico", "PowerShell", "release", "descarga", ("#B91C1C", "#3A0A0A")),
+    ("MG-Toolkit", "MG Toolkit", "Limpieza, optimización y reparación de Windows 10 y 11",
+     "Mantenimiento", "Batchfile", "release", "llave", ("#EA580C", "#431407")),
+    ("Precision-Truck-Parts---Help-Desk", "Precision HelpDesk", "Mesa de ayuda e inventario de TI, en prueba piloto",
+     "Bases de datos", "React, Node.js, MySQL", "piloto", "ticket", ("#1D4ED8", "#0B1E4A")),
+    ("qr-studio", "QR Studio", "Generador de QR con logo, patrones y degradados",
+     "Programación", "JavaScript", "demo", "codigo", ("#16A34A", "#052E16")),
+    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad para Windows",
+     "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
 ]
 
 COLORES_LENGUAJE = {
@@ -415,9 +417,13 @@ def svg_artista(d):
         p.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#mono)"/>')
         p.append(txt(cx, cy + 22, "MG", R_FG, 64, 800, extra='text-anchor="middle" letter-spacing="-2"'))
     x = 262
-    p.append(txt(x, 87, "Software Developer & IT Systems Specialist", R_FG, 14, 600))
+    p.append(txt(x, 87, "Desarrollador de software y técnico en sistemas", R_FG, 14, 600))
     p.append(txt(x - 4, 168, "Matthew Garay", R_FG, 70, 800, extra='letter-spacing="-2.5"'))
-    p.append(txt(x, 204, "Desde 2021 en producción  •  Sistemas & Desarrollo Web", R_FG, 15.5, 500))
+    # insignia de artista verificado (como en Spotify)
+    vx, vy = x - 4 + len("Matthew Garay") * 39 + 34, 130
+    p.append(f'<circle cx="{vx}" cy="{vy}" r="15" fill="#4CB3FF"/>'
+             f'<path d="M{vx - 7} {vy}l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" '
+             f'stroke-linecap="round" stroke-linejoin="round"/>')
     p.append(txt(x, 282, "Abierto a proyectos", R_SUB, 14))
     # áreas
     ax = x
@@ -449,13 +455,11 @@ def svg_artista(d):
 
 
 BIO = [
-    "Perfil híbrido en TI que combina el desarrollo de software, con una sólida base en soluciones web, "
-    "y el soporte técnico. Tengo dominio en la gestión de bases de datos para análisis, así como en el "
-    "mantenimiento integral de hardware y software.",
-    "Me distingo por un enfoque resolutivo y paciente para encontrar la raíz de cada problema, y me apasiona "
-    "simplificar la tecnología para que sea una herramienta de valor.",
-    "Especialidad principal: Desarrollo web y soporte técnico de TI.",
-    "Enfoque: encontrar la causa raíz y dejar la solución documentada.",
+    "Perfil híbrido en TI: combino el desarrollo de software y las soluciones web con el soporte técnico. "
+    "Manejo bases de datos para el análisis y el mantenimiento de hardware y software.",
+    "Me distingo por un enfoque resolutivo y paciente: busco la causa raíz de cada problema "
+    "y dejo la solución documentada.",
+    "Especialidad principal: desarrollo web y soporte técnico de TI.",
 ]
 
 
@@ -532,10 +536,10 @@ def svg_creditos():
     W = 880
     grupos = [
         ("Producido por", "Matthew Garay"),
-        ("Backend y bases de datos", "Node.js, Express, PHP, Python, Java, C, C#, VB.NET, MySQL, SQL Server"),
+        ("Backend y bases de datos", "Node.js, Express, PHP, Python, Java, C, C#, MySQL, SQL Server"),
         ("Frontend y UI", "React, TypeScript, JavaScript, Tailwind CSS, Vite, HTML/CSS, Bootstrap, Flutter"),
-        ("Infraestructura, redes y soporte TI", "Windows, Windows Server, Linux, PowerShell, Batch, Git, Docker, "
-         "AWS, Cisco Packet Tracer, redes LAN y VLAN, ZKTeco (control de asistencia)"),
+        ("Infraestructura y soporte TI", "Windows, Windows Server, Linux, PowerShell, Batch, Git, TeamViewer, "
+         "AWS, Cisco Packet Tracer"),
         ("Herramientas", "Git, GitHub, VS Code, Visual Studio, Postman, Power BI, Excel"),
     ]
     col_w = (W - 64 - 32) / 2
@@ -561,7 +565,7 @@ def svg_barra(n_proyectos, total_commits):
     for i, (_, icono, colores, _) in enumerate(ALBUMES):
         p.append(portada(18 + (i % 2) * 28, 16 + (i // 2) * 28, 28, icono, colores, f"bar{i}", 0))
     p.append(txt(88, 40, "Proyectos", R_FG, 14, 600))
-    p.append(txt(88, 60, "Matthew Garay", R_SUB, 12.5))
+    p.append(txt(88, 60, "Reproduciendo • Matthew Garay", R_SUB, 12.5))
     p.append(f'<path d="M190 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
     cx = W / 2
     p.append(f'<g stroke="{R_SUB}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">'
