@@ -17,7 +17,8 @@
 <a href="https://github.com/Matthew-Garay?tab=repositories" title="Redes"><img align="top" src="assets/album-5.svg" width="48%" alt="Redes. Cableado, VLAN y subneteo. 2026."/></a>
 <a href="https://github.com/Matthew-Garay/WeftScan" title="Seguridad"><img align="top" src="assets/album-6.svg" width="48%" alt="Seguridad. Escáner y auditoría de puertos. 2026."/></a>
 <img align="top" src="assets/creditos.svg" width="100%" alt="Créditos: producido por Matthew Garay; backend y bases de datos; frontend y UI; infraestructura y soporte TI."/>
-<img align="top" src="https://skillicons.dev/icons?i=java,nodejs,python,c,cs,powershell,react,ts,html,css,mysql,linux,windows,git,php,github&perline=16" width="640" alt="Logos de tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML/CSS, MySQL, Linux, Windows, Git, PHP, GitHub"/>
+<img align="top" src="https://skillicons.dev/icons?i=java,nodejs,python,c,cs,powershell,react,ts,html,css,mysql,linux,windows,git,php,github&perline=16" width="720" alt="Logos de tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML/CSS, MySQL, Linux, Windows, Git, PHP, GitHub"/>
+<br/>
 <img align="top" src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"/>
 <img align="top" src="https://img.shields.io/badge/TeamViewer-0E61C5?style=flat-square&logo=teamviewer&logoColor=white" alt="TeamViewer"/>
 <img align="top" src="assets/resumen.svg" width="100%" alt="Un año en GitHub: commits, contribuciones, racha y lenguajes"/>
