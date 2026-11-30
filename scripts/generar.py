@@ -569,9 +569,9 @@ def logo_linkedin(x, y, t=56):
 def svg_contacto_columna(etiqueta, valor, logo=None):
     W, H = 432, 96
     logo = logo or (logo_gmail if etiqueta == "Correo" else logo_linkedin)
-    p = [logo(20, 20),
-         txt(96, 44, etiqueta, R_VERDE, 15, 700),
-         txt(96, 68, valor, R_FG, 14, 500)]
+    p = [logo(24, 34, 28),
+         txt(68, 44, etiqueta, R_VERDE, 15, 700),
+         txt(68, 68, valor, R_FG, 14, 500)]
     return svg(W, H, "".join(p), f"{etiqueta}: {valor}")
 
 
