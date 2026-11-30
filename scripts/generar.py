@@ -11,7 +11,7 @@ copiar y leer en el móvil. Las imágenes son solo las piezas que no se pueden h
   portada-*.svg     portadas pequeñas de cada proyecto (tabla Populares)
   sonando.svg       ecualizador animado de la pista que suena
   lanzamiento.svg   último release publicado en cualquier repo
-  letra.svg         código real de HelpDesk TI cantado en modo karaoke
+  letra.svg         código real de Precision HelpDesk cantado en modo karaoke
   album-*.svg       una portada por área de trabajo
   resumen.svg       el año en GitHub
   barra.svg         barra de reproducción
@@ -51,7 +51,7 @@ SANS = "'Circular','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 # ================================================================ contenido
 # repo, título, descripción, stack, icono, colores de portada, demo
 PISTAS = [
-    ("HelpDesk-TI", "HelpDesk TI", "Mesa de ayuda e inventario de TI, en prueba piloto en una empresa",
+    ("Precision-Truck-Parts---Help-Desk", "Precision HelpDesk", "Mesa de ayuda e inventario de TI, en prueba piloto en una empresa",
      "React, Node.js, MySQL, Socket.IO", "ticket", ("#EA580C", "#431407"), None),
     ("WeftScan", "WeftScan", "Escáner de red y auditoría de puertos para Windows",
      "Python, CustomTkinter", "radar", ("#0F766E", "#062925"), None),
@@ -73,10 +73,10 @@ ALBUMES = [
     ("Soporte técnico", "soporte", ("#2563EB", "#0B1E4A"), "Microsoft-Office-Installer", [
         "Mesa de ayuda y atención a usuarios", "Instalación de Windows, Office y controladores",
         "Impresoras láser y térmicas", "Despliegue con PowerShell", "Alta de equipos nuevos"]),
-    ("Programación", "codigo", ("#16A34A", "#052E16"), "HelpDesk-TI", [
+    ("Programación", "codigo", ("#16A34A", "#052E16"), "Precision-Truck-Parts---Help-Desk", [
         "Aplicaciones web con React y Vite", "APIs REST con Node.js y Express",
         "Autenticación JWT y permisos por rol", "Tiempo real con Socket.IO", "Escritorio con Python"]),
-    ("Bases de datos", "base", ("#7C3AED", "#2E1065"), "HelpDesk-TI", [
+    ("Bases de datos", "base", ("#7C3AED", "#2E1065"), "Precision-Truck-Parts---Help-Desk", [
         "Modelado entidad-relación", "Normalización a tercera forma normal", "MySQL y SQL Server",
         "Transacciones y bloqueo de filas", "Reportes con Power BI"]),
     ("Redes", "red", ("#0F766E", "#062925"), "Redtech", [
@@ -95,7 +95,7 @@ COLORES_LENGUAJE = {
 }
 
 # ---------------------------------------------------------------- letra (código real)
-LETRA_REPO = "HelpDesk-TI"
+LETRA_REPO = "Precision-Truck-Parts---Help-Desk"
 LETRA_ARCHIVO = "server/controllers/inventario-controller.js"
 LETRA_LINEAS = "L61-L87"
 LETRA = [
@@ -390,13 +390,13 @@ def svg_letra():
               f"@media (prefers-reduced-motion:reduce){{.l{{animation:none;fill:#fff}}"
               f".rollo{{transform:translate(0,0)!important}}}}")
     p = [f'<rect width="{W}" height="{H}" rx="12" fill="{C["letra_bg"]}"/>',
-         txt(56, 50, f"HelpDesk TI • {LETRA_ARCHIVO}", C["fg"], 13.5, 500, 'opacity=".7"'),
+         txt(56, 50, f"Precision HelpDesk • {LETRA_ARCHIVO}", C["fg"], 13.5, 500, 'opacity=".7"'),
          f'<g mask="url(#fundido)"><g class="rollo">{rollo}{"".join(lineas)}</g></g>']
     defs = (f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
             f'<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/>'
             f'<stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<mask id="fundido"><rect y="66" width="{W}" height="{H - 86}" fill="url(#fade)"/></mask>')
-    return svg(W, H, "".join(p), "Letra: fragmento real de HelpDesk TI que bloquea la fila del inventario con "
+    return svg(W, H, "".join(p), "Letra: fragmento real de Precision HelpDesk que bloquea la fila del inventario con "
                                  "SELECT FOR UPDATE antes de cambiar el stock", estilo, defs)
 
 
@@ -550,9 +550,9 @@ def readme(d, lanz):
 
 Estudio Ingeniería en Sistemas Computacionales en el TESCo y trabajo en soporte de TI desde 2021.
 Casi todo lo que hay aquí salió de ese trabajo: cuando una tarea se repetía la convertía en un script,
-y cuando el área de TI necesitó ordenar sus tickets y su inventario construí **HelpDesk TI**.
+y cuando el área de TI necesitó ordenar sus tickets y su inventario construí **Precision HelpDesk**.
 
-**Ahora mismo:** llevando HelpDesk TI de la prueba piloto a producción.
+**Ahora mismo:** llevando Precision HelpDesk de la prueba piloto a producción.
 
 ## Populares
 
@@ -560,7 +560,7 @@ y cuando el área de TI necesitó ordenar sus tickets y su inventario construí 
 
 {lanzamiento}## Letra
 
-<a href="{letra_url}"><img src="assets/letra.svg" width="100%" alt="Letra: fragmento real de HelpDesk TI que bloquea la fila del inventario con SELECT FOR UPDATE"></a>
+<a href="{letra_url}"><img src="assets/letra.svg" width="100%" alt="Letra: fragmento real de Precision HelpDesk que bloquea la fila del inventario con SELECT FOR UPDATE"></a>
 
 <details>
 <summary><b>De qué trata esta canción</b></summary>
@@ -592,7 +592,7 @@ salieron [MG Toolkit]({GH}/MG-Toolkit) para el mantenimiento de Windows,
 [WeftScan]({GH}/WeftScan) para saber qué hay conectado a una red y qué puertos tiene abiertos.
 
 En el desarrollo me interesa lo que pasa cuando varias personas usan el mismo sistema a la vez:
-transacciones, bloqueos, tiempo real y permisos. HelpDesk TI es donde más lo he trabajado.
+transacciones, bloqueos, tiempo real y permisos. Precision HelpDesk es donde más lo he trabajado.
 
 ## Créditos
 
