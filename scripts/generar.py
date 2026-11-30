@@ -215,6 +215,9 @@ def svg_playlist(total_commits):
     p.append(f'<line x1="24" x2="{W - 24}" y1="{H - 4}" y2="{H - 4}" stroke="{R_LINEA}"/>')
     defs = (f'<linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3B2A"/>'
             f'<stop offset="1" stop-color="{R_BG}"/></linearGradient>')
+    # botón de reproducción verde en el encabezado de la playlist
+    p.append(f'<circle cx="{W - 64}" cy="112" r="26" fill="{R_VERDE}"/>'
+             f'<path d="M{W - 72} 98v28l22-14z" fill="#000"/>')
     return svg(W, H, "".join(p), "Playlist de proyectos", defs=defs)
 
 
@@ -534,8 +537,9 @@ def svg_seccion(titulo, subtitulo=""):
     W, H = 880, 70
     p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
          txt(32, 44, titulo, R_FG, 24, 800, extra='letter-spacing="-.5"')]
-    if subtitulo:
-        p.append(txt(W - 32, 44, subtitulo, R_SUB, 13.5, extra='text-anchor="end"'))
+    # botón "Mostrar todo" de Spotify, en verde y con contorno
+    p.append(f'<rect x="{W - 166}" y="18" width="134" height="34" rx="17" fill="none" stroke="{R_VERDE}" stroke-width="1.5"/>')
+    p.append(txt(W - 99, 40, "Mostrar todo", R_VERDE, 13.5, 700, extra='text-anchor="middle"'))
     return svg(W, H, "".join(p), titulo)
 
 
