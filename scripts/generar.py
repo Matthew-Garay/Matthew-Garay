@@ -424,6 +424,7 @@ def svg_artista(d):
     p.append(f'<circle cx="{vx}" cy="{vy}" r="15" fill="#4CB3FF"/>'
              f'<path d="M{vx - 7} {vy}l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" '
              f'stroke-linecap="round" stroke-linejoin="round"/>')
+    p.append(txt(x, 200, "Ingeniero en Sistemas Computacionales", R_FG, 16, 600))
     p.append(txt(x, 282, "Abierto a proyectos", R_SUB, 14))
     # áreas
     ax = x
@@ -508,7 +509,7 @@ def svg_album(titulo, icono, colores, pistas, uid):
     # Botón de reproducción verde, como en las tarjetas de álbum de Spotify
     p.append(f'<circle cx="{W - 44}" cy="{H - 44}" r="24" fill="{R_VERDE}"/>')
     p.append(f'<path d="M{W - 50} {H - 56} L{W - 50} {H - 32} L{W - 32} {H - 44} Z" fill="{R_BG}"/>')
-    p.append(txt(140, 48, "Álbum", R_FG, 12.5, 600))
+    p.append(txt(140, 48, "Álbum • 2026", R_FG, 12.5, 600))
     lineas = envolver(titulo, 20)
     for i, linea in enumerate(lineas):
         p.append(txt(138, 80 + i * 26, linea, R_FG, 24, 800, extra='letter-spacing="-.6"'))
