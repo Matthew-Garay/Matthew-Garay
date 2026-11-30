@@ -138,8 +138,10 @@ def txt(x, y, s, color, size, peso=400, fuente=SANS, extra=""):
 
 
 def svg(w, h, contenido, etiqueta, estilo="", defs=""):
+    # Lienzo oscuro en todas las piezas: sin esto el texto blanco se pierde en modo claro.
+    fondo = f'<rect width="{w}" height="{h}" rx="12" fill="{R_BG}"/>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-label="{escape(etiqueta)}"><style>{estilo}</style><defs>{defs}</defs>{contenido}</svg>')
+            f'role="img" aria-label="{escape(etiqueta)}"><style>{estilo}</style><defs>{defs}</defs>{fondo}{contenido}</svg>')
 
 
 def envolver(texto, max_chars):
@@ -332,6 +334,7 @@ def svg_resumen(d):
 USAR_FOTO = False
 
 ICONOS.update({
+    "candado": '<rect x="26" y="46" width="48" height="34" rx="6"/><path d="M36 46V36a14 14 0 0 1 28 0v10"/>',
     "codigo": '<path d="M38 32L20 50l18 18M62 32l18 18-18 18M55 26L45 74"/>',
     "base": ('<ellipse cx="50" cy="28" rx="24" ry="8"/><path d="M26 28v44c0 4 11 8 24 8s24-4 24-8V28"/>'
              '<path d="M26 50c0 4 11 8 24 8s24-4 24-8"/>'),
@@ -368,6 +371,20 @@ ALBUMES = [
         "Transacciones y control de concurrencia",
         "Reportes y análisis con Power BI",
     ]),
+    ("Redes", "red", ("#0D9488", "#042F2E"), [
+        "Cableado estructurado",
+        "Segmentación con VLAN",
+        "Subneteo VLSM",
+        "Topologías en Cisco Packet Tracer",
+        "Diagnóstico de conectividad",
+    ]),
+    ("Seguridad", "candado", ("#BE123C", "#4C0519"), [
+        "Escaneo de puertos y hosts",
+        "Cifrado RSA y Diffie-Hellman",
+        "Control de acceso por rol",
+        "Respaldos automatizados",
+        "Parches y servicios innecesarios",
+    ]),
 ]
 
 
@@ -401,7 +418,7 @@ def svg_artista(d):
     p.append(txt(x, 87, "Software Developer & IT Systems Specialist", R_FG, 14, 600))
     p.append(txt(x - 4, 168, "Matthew Garay", R_FG, 70, 800, extra='letter-spacing="-2.5"'))
     p.append(txt(x, 204, "Desde 2021 en producción  •  Sistemas & Desarrollo Web", R_FG, 15.5, 500))
-    p.append(txt(x, 282, "Tecámac, Estado de México  •  Abierto a proyectos", R_SUB, 14))
+    p.append(txt(x, 282, "Abierto a proyectos", R_SUB, 14))
     # áreas
     ax = x
     for nombre, color in [("Mantenimiento", "#F59B23"), ("Soporte técnico", "#4CB3FF"),
@@ -439,7 +456,6 @@ BIO = [
     "simplificar la tecnología para que sea una herramienta de valor.",
     "Especialidad principal: Desarrollo web y soporte técnico de TI.",
     "Enfoque: encontrar la causa raíz y dejar la solución documentada.",
-    "Sede: Tecámac, Estado de México, México.",
 ]
 
 
@@ -485,6 +501,9 @@ def svg_album(titulo, icono, colores, pistas, uid):
     p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_PANEL}"/>',
          f'<rect width="{W}" height="140" rx="12" fill="url(#ab{uid})" opacity=".55"/>']
     p.append(portada(22, 22, 100, icono, colores, f"al{uid}", 6))
+    # Botón de reproducción verde, como en las tarjetas de álbum de Spotify
+    p.append(f'<circle cx="{W - 44}" cy="{H - 44}" r="24" fill="{R_VERDE}"/>')
+    p.append(f'<path d="M{W - 50} {H - 56} L{W - 50} {H - 32} L{W - 32} {H - 44} Z" fill="{R_BG}"/>')
     p.append(txt(140, 48, "Álbum", R_FG, 12.5, 600))
     lineas = envolver(titulo, 20)
     for i, linea in enumerate(lineas):

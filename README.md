@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/artista.svg" width="100%" alt="Matthew Garay, Software Developer & IT Systems Specialist. Desde 2021 en producción. Tecámac, Estado de México."/>
+  <img src="assets/artista.svg" width="100%" alt="Matthew Garay, Software Developer & IT Systems Specialist. Desde 2021 en producción."/>
 </p>
 
 <p align="center">
