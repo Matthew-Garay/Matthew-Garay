@@ -524,7 +524,10 @@ def svg_album(titulo, icono, colores, pistas, uid):
         y += 34
     defs = (f'<linearGradient id="ab{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{colores[0]}"/>'
             f'<stop offset="1" stop-color="{R_PANEL}"/></linearGradient>')
-    return svg(W, H, "".join(p), f"{titulo}: " + ", ".join(pistas), defs=defs)
+    # margen transparente alrededor de la tarjeta: separa cada álbum de sus vecinos
+    m = 10
+    return svg(W + 2 * m, H + 2 * m, f'<g transform="translate({m} {m})">' + "".join(p) + "</g>",
+               f"{titulo}: " + ", ".join(pistas), defs=defs)
 
 
 def svg_seccion(titulo, subtitulo=""):
