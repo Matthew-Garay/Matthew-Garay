@@ -614,6 +614,9 @@ def svg_creditos():
             p.append(txt(x, y + 22 + j * 19, l, R_SUB, 13.5))
         alturas[c] += 22 + len(lineas) * 19 + 22
     H = int(92 + max(alturas) + 6)
+    # logos de Gmail y LinkedIn en blanco, arriba a la derecha
+    p.append(logo_gmail(794, 26, 28))
+    p.append(logo_linkedin(834, 24, 28))
     return svg(W, H, f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>' + "".join(p), "Créditos: stack técnico")
 
 
