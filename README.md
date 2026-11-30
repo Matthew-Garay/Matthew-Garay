@@ -1,4 +1,4 @@
-<table width="100%" cellspacing="0" cellpadding="0" border="0">
+<table cellspacing="0" cellpadding="0" border="0">
 <tr><td>
   <img src="assets/artista.svg" width="100%" alt="Matthew Garay, ingeniero en sistemas computacionales. Desarrollador de software y técnico en sistemas."/>
 </td></tr>
@@ -33,7 +33,7 @@
   <img src="assets/discografia.svg" width="100%" alt="Discografía: álbumes por área de trabajo"/>
 </td></tr>
 <tr><td>
-  <table width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+  <table cellspacing="0" cellpadding="0" border="0"><tr>
     <td width="50%"><a href="https://github.com/Matthew-Garay/MG-Toolkit"><img src="assets/album-1.svg" width="100%" alt="Mantenimiento. CLI Utility. 2026."/></a></td>
     <td width="50%"><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer"><img src="assets/album-2.svg" width="100%" alt="Soporte técnico. CLI Utility (PowerShell). 2026."/></a></td>
   </tr><tr>
@@ -57,7 +57,7 @@
   <img src="assets/resumen.svg" width="100%" alt="Un año en GitHub"/>
 </td></tr>
 <tr><td>
-  <table width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+  <table cellspacing="0" cellpadding="0" border="0"><tr>
     <td align="center" width="50%"><img src="https://github-readme-stats.vercel.app/api?username=Matthew-Garay&show_icons=true&theme=dark&hide_border=true" alt="Métricas de commits y contribuciones"/></td>
     <td align="center" width="50%"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Matthew-Garay&layout=compact&langs_count=6&theme=dark&hide_border=true" alt="Lenguajes más usados"/></td>
   </tr></table>
