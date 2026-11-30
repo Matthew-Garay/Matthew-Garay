@@ -550,20 +550,24 @@ def svg_contacto_encabezado():
     return svg(W, H, "".join(p), "Contacto")
 
 
-def logo_gmail(x, y, t=56):
-    # placa roja con sobre blanco, como la marca de Gmail
-    h = t * 0.5
-    ox, oy = x + (t - t * 0.6) / 2, y + (t - h) / 2
-    return (f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="12" fill="#EA4335"/>'
-            f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{t * 0.6:.1f}" height="{h:.1f}" rx="3" fill="none" stroke="#FFFFFF" stroke-width="3"/>'
-            f'<path d="M{ox + 2:.1f} {oy + 2:.1f} L{x + t / 2:.1f} {oy + h * 0.55:.1f} L{ox + t * 0.6 - 2:.1f} {oy + 2:.1f}" '
-            f'fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>')
+GMAIL_TRAZO = ("M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 "
+               "1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145"
+               "C21.69 2.28 24 3.434 24 5.457z")
+LINKEDIN_TRAZO = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046"
+                  "c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 "
+                  "2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 "
+                  "0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z")
 
 
-def logo_linkedin(x, y, t=56):
-    # placa azul con "in" blanca, como la marca de LinkedIn
-    return (f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="12" fill="#0A66C2"/>'
-            + txt(x + t / 2, y + t * 0.66, "in", "#FFFFFF", 28, 800, extra='text-anchor="middle"'))
+def logo_gmail(x, y, t=28):
+    # icono oficial de Gmail (simple-icons), a tamaño t
+    return f'<g transform="translate({x} {y}) scale({t / 24:.4f})"><path fill="#EA4335" d="{GMAIL_TRAZO}"/></g>'
+
+
+def logo_linkedin(x, y, t=28):
+    # icono oficial de LinkedIn (simple-icons), a tamaño t
+    return (f'<g transform="translate({x} {y}) scale({t / 24:.4f})"><path fill="#0A66C2" fill-rule="evenodd" '
+            f'd="{LINKEDIN_TRAZO}"/></g>')
 
 
 def svg_contacto_columna(etiqueta, valor, logo=None):
