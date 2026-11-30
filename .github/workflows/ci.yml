@@ -4,24 +4,40 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  lint:
+  verificar:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v4
-
-      - name: Validar archivos YAML de GitHub Actions
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: El generador compila
+        run: python -m py_compile scripts/generar.py
+      - name: SVG bien formados e imágenes del README presentes
         run: |
-          for f in .github/workflows/*.yml .github/workflows/*.yaml .github/ISSUE_TEMPLATE/*.yml; do
-            if [ -f "$f" ]; then
-              python3 -c "import yaml, sys; yaml.safe_load(open('$f'))" && echo "OK: $f" || echo "ERROR: $f"
-            fi
-          done
-
-      - name: Verificar enlaces del README
-        run: |
-          echo "Revisando estructura del README..."
-          test -f README.md && echo "README.md presente" || echo "Falta README.md"
+          python - <<'PY'
+          import re, sys, pathlib
+          import xml.etree.ElementTree as ET
+          errores = []
+          for f in pathlib.Path("assets").glob("*.svg"):
+              try:
+                  ET.parse(f)
+              except ET.ParseError as e:
+                  errores.append(f"{f}: {e}")
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          for ruta in re.findall(r'src="(assets/[^"]+)"', readme):
+              if not pathlib.Path(ruta).exists():
+                  errores.append(f"README apunta a {ruta}, que no existe")
+          print("\n".join(errores) or "todo bien")
+          sys.exit(1 if errores else 0)
+          PY
+      - name: Enlaces del README
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,429,999 README.md
+          fail: true
