@@ -19,8 +19,8 @@
 <img align="top" src="assets/creditos.svg" width="100%" alt="Créditos: producido por Matthew Garay; backend y bases de datos; frontend y UI; infraestructura y soporte TI."/>
 <img align="top" src="https://skillicons.dev/icons?i=java,nodejs,python,c,cs,powershell,react,ts,html,css,mysql,linux,windows,git,php,github&perline=16" width="720" alt="Logos de tecnologías: Java, Node.js, Python, C, C#, PowerShell, React, TypeScript, HTML/CSS, MySQL, Linux, Windows, Git, PHP, GitHub"/>
 <br/>
-<img align="top" src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"/>
-<img align="top" src="https://img.shields.io/badge/TeamViewer-0E61C5?style=flat-square&logo=teamviewer&logoColor=white" alt="TeamViewer"/>
+<img align="top" src="assets/sqlserver.svg" width="56" alt="SQL Server"/>
+<img align="top" src="https://cdn.simpleicons.org/teamviewer/0E61C5" width="56" alt="TeamViewer"/>
 <img align="top" src="assets/resumen.svg" width="100%" alt="Un año en GitHub: commits, contribuciones, racha y lenguajes"/>
 <img align="top" src="assets/contacto.svg" width="100%" alt="Contacto"/>
 <a href="mailto:1911.garay.perez@gmail.com" title="Correo"><img align="top" src="assets/contacto-correo.svg" width="48%" alt="Correo"/></a>
