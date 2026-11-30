@@ -540,26 +540,26 @@ def svg_contacto_encabezado():
     return svg(W, H, "".join(p), "Contacto")
 
 
-def logo_gmail(x, y, t=64):
-    # sobre blanco con solapa roja, como el logo de Gmail
-    return (f'<rect x="{x}" y="{y + 12}" width="{t}" height="{t * 0.72:.0f}" rx="6" fill="#FFFFFF"/>'
-            f'<path d="M{x + 4} {y + 16} L{x + t / 2} {y + 12 + t * 0.42:.0f} L{x + t - 4} {y + 16}" '
-            f'fill="none" stroke="#EA4335" stroke-width="5" stroke-linejoin="round"/>'
-            f'<rect x="{x}" y="{y + 12}" width="6" height="{t * 0.72:.0f}" rx="3" fill="#EA4335"/>'
-            f'<rect x="{x + t - 6}" y="{y + 12}" width="6" height="{t * 0.72:.0f}" rx="3" fill="#EA4335"/>')
+def logo_gmail(x, y, t=28):
+    # sobre en blanco, pequeño, sin color (estilo monocromo)
+    h = t * 0.72
+    return (f'<rect x="{x}" y="{y}" width="{t}" height="{h:.1f}" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"/>'
+            f'<path d="M{x + 2} {y + 2} L{x + t / 2} {y + h * 0.55:.1f} L{x + t - 2} {y + 2}" '
+            f'fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>')
 
 
-def logo_linkedin(x, y, t=64):
-    return (f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="8" fill="#0A66C2"/>'
-            + txt(x + t / 2, y + t * 0.68, "in", "#FFFFFF", 34, 800, extra='text-anchor="middle"'))
+def logo_linkedin(x, y, t=28):
+    # "in" en blanco dentro de un marco pequeño
+    return (f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="5" fill="none" stroke="#FFFFFF" stroke-width="2"/>'
+            + txt(x + t / 2, y + t * 0.67, "in", "#FFFFFF", 14, 800, extra='text-anchor="middle"'))
 
 
 def svg_contacto_columna(etiqueta, valor, logo=None):
     W, H = 432, 96
     logo = logo or (logo_gmail if etiqueta == "Correo" else logo_linkedin)
-    p = [logo(20, 16),
-         txt(104, 42, etiqueta, R_VERDE, 15, 700),
-         txt(104, 68, valor, R_FG, 14, 500)]
+    p = [logo(24, 34),
+         txt(68, 42, etiqueta, R_VERDE, 15, 700),
+         txt(68, 68, valor, R_FG, 14, 500)]
     return svg(W, H, "".join(p), f"{etiqueta}: {valor}")
 
 
@@ -612,10 +612,10 @@ def svg_barra(n_proyectos, total_commits):
     p = [f'<rect width="{W}" height="{H}" rx="12" fill="#000"/>',
          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="#282828"/>']
     # Reproduce WeftScan: portada del proyecto y su nombre
-    p.append(portada(18, 14, 60, "radar", ("#0F766E", "#062925"), "bar0", 6))
-    p.append(txt(88, 40, "WeftScan", R_FG, 14, 600))
-    p.append(txt(88, 60, "Reproduciendo ahora", R_SUB, 12.5))
-    p.append(f'<path d="M190 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
+    p.append(portada(16, 22, 44, "radar", ("#0F766E", "#062925"), "bar0", 5))
+    p.append(txt(72, 40, "WeftScan", R_FG, 14, 600))
+    p.append(txt(72, 60, "Reproduciendo ahora", R_SUB, 12.5))
+    p.append(f'<path d="M158 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
     cx = W / 2
     p.append(f'<g stroke="{R_SUB}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">'
              f'<path d="M{cx - 100} 26h5l12 12h7M{cx - 100} 38h5l12-12h7M{cx - 80} 22l4 4-4 4M{cx - 80} 34l4 4-4 4" stroke="{R_VERDE}"/>'
