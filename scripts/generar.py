@@ -533,6 +533,23 @@ def svg_album(titulo, icono, colores, pistas, uid):
                f"{titulo}: " + ", ".join(pistas), defs=defs)
 
 
+def svg_discografia(albumes):
+    # Encabezado y álbumes en una sola imagen oscura de 2 columnas (cada álbum mide 450x354 con margen)
+    cabecera = [txt(32, 44, "Discografía", R_FG, 24, 800, extra='letter-spacing="-.5"'),
+                f'<rect x="714" y="18" width="134" height="34" rx="17" fill="none" stroke="{R_VERDE}" stroke-width="1.5"/>',
+                txt(781, 40, "Mostrar todo", R_VERDE, 13.5, 700, extra='text-anchor="middle"')]
+    W = 900
+    filas = (len(albumes) + 1) // 2
+    H = 70 + filas * 354
+    p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
+         '<g transform="translate(10 0)">' + "".join(cabecera) + "</g>"]
+    for i, alb in enumerate(albumes):
+        x, y = (i % 2) * 450, 70 + (i // 2) * 354
+        p.append(alb.replace('<svg xmlns="http://www.w3.org/2000/svg" width="450" height="354"',
+                             f'<svg x="{x}" y="{y}" width="450" height="354"', 1))
+    return svg(W, H, "".join(p), "Discografía")
+
+
 def svg_seccion(titulo, subtitulo=""):
     W, H = 880, 70
     p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
@@ -665,9 +682,12 @@ def main():
     repos = d["repos"]
     (SALIDA / "artista.svg").write_text(svg_artista(d), encoding="utf-8")
     (SALIDA / "acerca.svg").write_text(svg_acerca(d, len(repos)), encoding="utf-8")
-    (SALIDA / "discografia.svg").write_text(svg_seccion("Discografía", "Lanzamientos populares • Álbumes • Sencillos y EP"), encoding="utf-8")
+    albumes = []
     for i, (titulo, icono, colores, pistas) in enumerate(ALBUMES, 1):
-        (SALIDA / f"album-{i}.svg").write_text(svg_album(titulo, icono, colores, pistas, i), encoding="utf-8")
+        albumes.append(svg_album(titulo, icono, colores, pistas, i))
+        (SALIDA / f"album-{i}.svg").write_text(albumes[-1], encoding="utf-8")
+    # una sola imagen de fondo oscuro: sin huecos claros entre álbumes en modo claro
+    (SALIDA / "discografia.svg").write_text(svg_discografia(albumes), encoding="utf-8")
     (SALIDA / "creditos.svg").write_text(svg_creditos(), encoding="utf-8")
     total = sum(repos.get(pista[0], {}).get("_commits", 0) for pista in PISTAS)
     (SALIDA / "barra.svg").write_text(svg_barra(len(PISTAS), total), encoding="utf-8")
