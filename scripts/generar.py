@@ -417,7 +417,7 @@ def svg_artista(d):
         p.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#mono)"/>')
         p.append(txt(cx, cy + 22, "MG", R_FG, 64, 800, extra='text-anchor="middle" letter-spacing="-2"'))
     x = 262
-    p.append(txt(x, 87, "Desarrollador de software y técnico en sistemas", R_FG, 14, 600))
+    p.append(txt(x, 87, "Desarrollador de software y soporte técnico", R_FG, 14, 600))
     p.append(txt(x - 4, 168, "Matthew Garay", R_FG, 70, 800, extra='letter-spacing="-2.5"'))
     # insignia de artista verificado (como en Spotify)
     vx, vy = x - 4 + len("Matthew Garay") * 39 + 34, 130

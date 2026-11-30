@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/artista.svg" width="100%" alt="Matthew Garay, ingeniero en sistemas computacionales. Desarrollador de software y técnico en sistemas."/>
+  <img src="assets/artista.svg" width="100%" alt="Matthew Garay, ingeniero en sistemas computacionales. Desarrollador de software y soporte técnico."/>
 </p>
 
 <p align="center">
