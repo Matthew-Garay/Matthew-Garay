@@ -57,6 +57,8 @@ PISTAS = [
      "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
 ]
 
+PROYECTO_REPRODUCIENDO = "WeftScan"  # debe coincidir con el nombre de la barra de reproducción
+
 COLORES_LENGUAJE = {
     "JavaScript": "#F1E05A", "TypeScript": "#3178C6", "Python": "#3572A5",
     "PowerShell": "#5391FE", "Batch": "#C1F12E", "PHP": "#7A86B8",
@@ -224,7 +226,8 @@ def svg_pista(i, pista, repo):
     W, H = 880, 64
     nombre_repo, titulo, desc, area, tec, estado, icono, colores = pista
     p = [f'<rect width="{W}" height="{H}" fill="{R_BG}"/>']
-    sonando = i == 1
+    # La fila que suena debe ser la misma que muestra la barra de reproducción
+    sonando = nombre_repo == PROYECTO_REPRODUCIENDO
     if sonando:
         for k, (x, retraso) in enumerate([(28, 0), (33.5, .35), (39, .7)]):
             p.append(f'<rect class="eq" style="animation-delay:{retraso}s" x="{x}" y="26" width="3.5" '
@@ -613,7 +616,7 @@ def svg_barra(n_proyectos, total_commits):
          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="#282828"/>']
     # Reproduce WeftScan: portada del proyecto y su nombre
     p.append(portada(16, 22, 44, "radar", ("#0F766E", "#062925"), "bar0", 5))
-    p.append(txt(72, 40, "WeftScan", R_FG, 14, 600))
+    p.append(txt(72, 40, PROYECTO_REPRODUCIENDO, R_FG, 14, 600))
     p.append(txt(72, 60, "Reproduciendo ahora", R_SUB, 12.5))
     p.append(f'<path d="M158 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
     cx = W / 2
