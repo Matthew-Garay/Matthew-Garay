@@ -540,10 +540,26 @@ def svg_contacto_encabezado():
     return svg(W, H, "".join(p), "Contacto")
 
 
-def svg_contacto_columna(etiqueta, valor):
+def logo_gmail(x, y, t=64):
+    # sobre blanco con solapa roja, como el logo de Gmail
+    return (f'<rect x="{x}" y="{y + 12}" width="{t}" height="{t * 0.72:.0f}" rx="6" fill="#FFFFFF"/>'
+            f'<path d="M{x + 4} {y + 16} L{x + t / 2} {y + 12 + t * 0.42:.0f} L{x + t - 4} {y + 16}" '
+            f'fill="none" stroke="#EA4335" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="{x}" y="{y + 12}" width="6" height="{t * 0.72:.0f}" rx="3" fill="#EA4335"/>'
+            f'<rect x="{x + t - 6}" y="{y + 12}" width="6" height="{t * 0.72:.0f}" rx="3" fill="#EA4335"/>')
+
+
+def logo_linkedin(x, y, t=64):
+    return (f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="8" fill="#0A66C2"/>'
+            + txt(x + t / 2, y + t * 0.68, "in", "#FFFFFF", 34, 800, extra='text-anchor="middle"'))
+
+
+def svg_contacto_columna(etiqueta, valor, logo=None):
     W, H = 432, 96
-    p = [txt(24, 40, etiqueta, R_VERDE, 15, 700),
-         txt(24, 66, valor, R_FG, 14, 500)]
+    logo = logo or (logo_gmail if etiqueta == "Correo" else logo_linkedin)
+    p = [logo(20, 16),
+         txt(104, 42, etiqueta, R_VERDE, 15, 700),
+         txt(104, 68, valor, R_FG, 14, 500)]
     return svg(W, H, "".join(p), f"{etiqueta}: {valor}")
 
 
