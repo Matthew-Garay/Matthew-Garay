@@ -5,9 +5,8 @@
 <a href="https://github.com/Matthew-Garay/Adobe-Genuine-Service-AGS-Alert" title="01. Adobe AGS Alert"><img align="top" src="assets/pista-01.svg" width="100%" alt="01. Adobe AGS Alert: desactiva Adobe Genuine Service de forma reversible. PowerShell. Activo."/></a>
 <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" title="02. Office Installer"><img align="top" src="assets/pista-02.svg" width="100%" alt="02. Office Installer: instala Office LTSC con un solo comando. PowerShell. Release."/></a>
 <a href="https://github.com/Matthew-Garay/MG-Toolkit" title="03. MG Toolkit"><img align="top" src="assets/pista-03.svg" width="100%" alt="03. MG Toolkit: limpieza, optimización y reparación de Windows. Batch. Release."/></a>
-<a href="https://github.com/Matthew-Garay/Precision-Truck-Parts---Help-Desk" title="04. Precision HelpDesk"><img align="top" src="assets/pista-04.svg" width="100%" alt="04. Precision HelpDesk: mesa de ayuda e inventario de TI. React, Node.js, MySQL. En prueba piloto."/></a>
-<a href="https://github.com/Matthew-Garay/qr-studio" title="05. QR Studio"><img align="top" src="assets/pista-05.svg" width="100%" alt="05. QR Studio: generador de QR con logo, patrones y degradados. JavaScript. Demo."/></a>
-<a href="https://github.com/Matthew-Garay/WeftScan" title="06. WeftScan"><img align="top" src="assets/pista-06.svg" width="100%" alt="06. WeftScan: escáner de red y auditoría de seguridad para Windows. Python. Activo."/></a>
+<a href="https://github.com/Matthew-Garay/qr-studio" title="04. QR Studio"><img align="top" src="assets/pista-04.svg" width="100%" alt="04. QR Studio: generador de QR con logo, patrones y degradados. JavaScript. Demo."/></a>
+<a href="https://github.com/Matthew-Garay/WeftScan" title="05. WeftScan"><img align="top" src="assets/pista-05.svg" width="100%" alt="05. WeftScan: escáner de red y auditoría de seguridad para Windows. Python. Activo."/></a>
 <img align="top" src="assets/barra.svg" width="100%" alt="Reproduciendo: WeftScan"/>
 <img align="top" src="assets/discografia.svg" width="100%" alt="Discografía: álbumes por área de trabajo"/>
 <img align="top" src="assets/creditos.svg" width="100%" alt="Créditos: producido por Matthew Garay; backend y bases de datos; frontend y UI; infraestructura y soporte TI."/>

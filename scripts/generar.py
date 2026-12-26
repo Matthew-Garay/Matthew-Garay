@@ -49,8 +49,6 @@ PISTAS = [
      "Soporte técnico", "PowerShell", "release", "descarga", ("#B91C1C", "#3A0A0A")),
     ("MG-Toolkit", "MG Toolkit", "Limpieza y reparación de Windows 10 y 11",
      "Mantenimiento", "Batchfile", "release", "llave", ("#EA580C", "#431407")),
-    ("Precision-Truck-Parts---Help-Desk", "Precision HelpDesk", "Mesa de ayuda e inventario de TI",
-     "Bases de datos", "React, Node.js, MySQL", "piloto", "ticket", ("#1D4ED8", "#0B1E4A")),
     ("qr-studio", "QR Studio", "Generador de QR con logo y colores",
      "Programación", "JavaScript", "demo", "codigo", ("#16A34A", "#052E16")),
     ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad",
