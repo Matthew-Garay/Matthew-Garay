@@ -42,17 +42,24 @@ AREAS = {
 }
 
 # repo, título, descripción corta, área, tecnologías, estado, icono, colores de portada
+# Orden: los destacados del portafolio primero.
 PISTAS = [
-    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service sin avisos",
-     "Mantenimiento", "PowerShell", "activo", "llave-cifrado", ("#B45309", "#3B1D05")),
+    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad",
+     "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
+    ("simulador-terminal", "Simulador de terminal", "CMD, PowerShell y Linux para practicar sin riesgo",
+     "Soporte técnico", "JavaScript", "demo", "terminal", ("#334155", "#0F172A")),
     ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando",
      "Soporte técnico", "PowerShell", "release", "descarga", ("#B91C1C", "#3A0A0A")),
+    ("Portfolio-Matthew-Garay", "Matthew OS", "Mi portafolio con forma de escritorio Ubuntu",
+     "Programación", "JavaScript", "demo", "monitor", ("#C2410C", "#431407")),
+    ("SIDE-B", "SIDE-B", "Lo que suena en Windows, en un disco 3D",
+     "Programación", "JavaScript", "demo", "disco", ("#7C3AED", "#2E1065")),
     ("MG-Toolkit", "MG Toolkit", "Limpieza y reparación de Windows 10 y 11",
      "Mantenimiento", "Batchfile", "release", "llave", ("#EA580C", "#431407")),
     ("qr-studio", "QR Studio", "Generador de QR con logo y colores",
-     "Programación", "JavaScript", "demo", "codigo", ("#16A34A", "#052E16")),
-    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad",
-     "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
+     "Programación", "JavaScript", "demo", "qr", ("#16A34A", "#052E16")),
+    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service sin avisos",
+     "Mantenimiento", "PowerShell", "activo", "llave-cifrado", ("#B45309", "#3B1D05")),
 ]
 
 PROYECTO_REPRODUCIENDO = "WeftScan"  # debe coincidir con el nombre de la barra de reproducción
@@ -175,6 +182,8 @@ ICONOS = {
     "red": ('<circle cx="50" cy="28" r="7"/><circle cx="28" cy="68" r="7"/><circle cx="72" cy="68" r="7"/>'
             '<circle cx="50" cy="56" r="5"/><path d="M50 35v16M45 59l-12 6M55 59l12 6"/>'),
     "llave-cifrado": '<rect x="30" y="46" width="40" height="30" rx="4"/><path d="M38 46v-8a12 12 0 0 1 24 0v8M50 58v8"/>',
+    "terminal": '<rect x="20" y="24" width="60" height="52" rx="5"/><path d="M32 42l10 8-10 8M48 60h16"/>',
+    "disco": '<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="7"/><path d="M50 30a20 20 0 0 1 20 20"/>',
     "monitor": '<rect x="22" y="26" width="56" height="38" rx="3"/><path d="M40 76h20M50 64v12"/><path d="M44 36l14 8-6 2 4 7-3 1-4-7-5 4z" fill="#fff"/>',
 }
 
@@ -328,7 +337,7 @@ def svg_resumen(d):
         p.append(f'<rect x="{x}" y="{y + 60}" width="{(col_w - 24) * b / top[0][1]:.1f}" '
                  f'height="4" rx="2" fill="{COLORES_LENGUAJE.get(lang, R_VERDE)}"/>')
         p.append(txt(x, y + 84, f"{pct:.0f} % del código", R_SUB, 12))
-    p.append(txt(W - 32, H - 18, f"{len(d['repos'])} repositorios públicos  •  actualizado el {fecha_corta(date.today())}",
+    p.append(txt(W - 32, H - 18, f"{len(d['repos'])} proyectos públicos  •  actualizado el {fecha_corta(date.today())}",
                  "#7A7A7A", 11.5, extra='text-anchor="end"'))
     defs = ('<radialGradient id="rs" cx="0.85" cy="0" r="0.9"><stop offset="0" stop-color="#1ED760" stop-opacity=".22"/>'
             '<stop offset="1" stop-color="#1ED760" stop-opacity="0"/></radialGradient>')
@@ -421,15 +430,11 @@ def svg_artista(d):
         p.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#mono)"/>')
         p.append(txt(cx, cy + 22, "MG", R_FG, 64, 800, extra='text-anchor="middle" letter-spacing="-2"'))
     x = 262
-    p.append(txt(x, 87, "Desarrollador de software y soporte técnico", R_FG, 14, 600))
+    # Mismo titular que el portafolio y la bio. Sin insignia de "verificado": no es una verificación real.
+    p.append(txt(x, 87, "Auxiliar de soporte de TI · Desarrollador", R_FG, 14, 600))
     p.append(txt(x - 4, 168, "Matthew Garay", R_FG, 70, 800, extra='letter-spacing="-2.5"'))
-    # insignia de artista verificado (como en Spotify)
-    vx, vy = x - 4 + len("Matthew Garay") * 39 + 34, 130
-    p.append(f'<circle cx="{vx}" cy="{vy}" r="15" fill="#4CB3FF"/>'
-             f'<path d="M{vx - 7} {vy}l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" '
-             f'stroke-linecap="round" stroke-linejoin="round"/>')
-    p.append(txt(x, 200, "Ingeniero en Sistemas Computacionales", R_FG, 16, 600))
-    p.append(txt(x, 282, "Abierto a proyectos", R_SUB, 14))
+    p.append(txt(x, 200, "Estudiante de Ingeniería en Sistemas Computacionales · TESCo", R_FG, 16, 600))
+    p.append(txt(x, 282, "Disponible para prácticas", R_SUB, 14))
     # áreas
     ax = x
     for nombre, color in [("Mantenimiento", "#F59B23"), ("Soporte técnico", "#4CB3FF"),
@@ -464,7 +469,7 @@ BIO = [
     "Manejo bases de datos para el análisis y el mantenimiento de hardware y software.",
     "Me distingo por un enfoque resolutivo y paciente: busco la causa raíz de cada problema "
     "y dejo la solución documentada.",
-    "Especialidad principal: desarrollo web y soporte técnico de TI.",
+    "Especialidad principal: desarrollo de software y soporte técnico.",
 ]
 
 
@@ -472,8 +477,8 @@ def svg_acerca(d, n_proyectos):
     W = 880
     cx0, cy0, cw = 32, 74, W - 64
     cifras = [(str(d["commits_anio"]), "commits en el último año"),
-              (str(n_proyectos), "repositorios públicos"),
-              ("4", "áreas de trabajo")]
+              (str(n_proyectos), "proyectos públicos"),  # sin contar este repo de perfil
+              (str(len(ALBUMES)), "áreas de trabajo")]
     lineas = [envolver(par, 92) for par in BIO]
     alto_bio = sum(len(l) * 24 for l in lineas) + (len(lineas) - 1) * 12
     ch = 28 + 100 + alto_bio + 30
@@ -674,7 +679,8 @@ def svg_barra(n_proyectos, total_commits):
 # ================================================================ main
 def main():
     SALIDA.mkdir(exist_ok=True)
-    for viejo in SALIDA.glob("*.svg"):
+    # Solo se borran las pistas (su número cambia). tecnologias.svg y contacto-*.svg se editan a mano: no se tocan.
+    for viejo in SALIDA.glob("pista-*.svg"):
         viejo.unlink()
     d = cargar_datos()
     repos = d["repos"]
@@ -694,9 +700,6 @@ def main():
         (SALIDA / f"pista-{i:02d}.svg").write_text(svg_pista(i, pista, repos.get(pista[0], {})), encoding="utf-8")
     (SALIDA / "resumen.svg").write_text(svg_resumen(d), encoding="utf-8")
     (SALIDA / "contacto.svg").write_text(svg_contacto_encabezado(), encoding="utf-8")
-    (SALIDA / "contacto-correo.svg").write_text(svg_contacto_columna("Correo", "1911.garay.perez@gmail.com"), encoding="utf-8")
-    (SALIDA / "contacto-linkedin.svg").write_text(svg_contacto_columna("LinkedIn", "linkedin.com/in/matthewgarayperez"), encoding="utf-8")
-    (SALIDA / "tecnologias.svg").write_text(svg_tecnologias(), encoding="utf-8")
     print("listo:", d["commits_anio"], "commits,", d["contribuciones"], "contribuciones,", len(repos), "repos")
 
 
