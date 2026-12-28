@@ -3,7 +3,7 @@
 <img align="top" src="assets/acerca.svg" width="100%" alt="Acerca de. Perfil híbrido en TI: desarrollo de software, soluciones web, soporte técnico y gestión de bases de datos."/>
 <img align="top" src="assets/playlist.svg" width="100%" alt="Playlist pública: proyectos"/>
 <a href="https://github.com/Matthew-Garay/WeftScan" title="01. WeftScan"><img align="top" src="assets/pista-01.svg" width="100%" alt="01. WeftScan: escáner de red y auditoría de seguridad para Windows. Python. Activo."/></a>
-<a href="https://github.com/Matthew-Garay/simulador-terminal" title="02. Simulador de terminal"><img align="top" src="assets/pista-02.svg" width="100%" alt="02. Simulador de terminal: CMD, PowerShell y Linux para practicar sin riesgo. JavaScript. Demo."/></a>
+<a href="https://github.com/Matthew-Garay/simulador-terminal" title="02. Simulador de terminal"><img align="top" src="assets/pista-02.svg" width="100%" alt="02. Simulador de terminal: CMD, PowerShell y Linux sin riesgo. JavaScript. Demo."/></a>
 <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" title="03. Office Installer"><img align="top" src="assets/pista-03.svg" width="100%" alt="03. Office Installer: instala Office LTSC con un solo comando. PowerShell. Release."/></a>
 <a href="https://github.com/Matthew-Garay/Portfolio-Matthew-Garay" title="04. Matthew OS"><img align="top" src="assets/pista-04.svg" width="100%" alt="04. Matthew OS: mi portafolio con forma de escritorio Ubuntu. JavaScript. Demo."/></a>
 <a href="https://github.com/Matthew-Garay/SIDE-B" title="05. SIDE-B"><img align="top" src="assets/pista-05.svg" width="100%" alt="05. SIDE-B: lo que suena en Windows, en un disco 3D. JavaScript. Demo."/></a>

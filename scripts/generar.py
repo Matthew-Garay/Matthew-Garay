@@ -46,7 +46,7 @@ AREAS = {
 PISTAS = [
     ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad",
      "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
-    ("simulador-terminal", "Simulador de terminal", "CMD, PowerShell y Linux para practicar sin riesgo",
+    ("simulador-terminal", "Simulador de terminal", "CMD, PowerShell y Linux sin riesgo",
      "Soporte técnico", "JavaScript", "demo", "terminal", ("#334155", "#0F172A")),
     ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando",
      "Soporte técnico", "PowerShell", "release", "descarga", ("#B91C1C", "#3A0A0A")),
