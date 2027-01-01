@@ -431,10 +431,9 @@ def svg_artista(d):
         p.append(txt(cx, cy + 22, "MG", R_FG, 64, 800, extra='text-anchor="middle" letter-spacing="-2"'))
     x = 262
     # Mismo titular que el portafolio y la bio. Sin insignia de "verificado": no es una verificación real.
-    p.append(txt(x, 87, "Auxiliar de soporte de TI · Desarrollador", R_FG, 14, 600))
+    p.append(txt(x, 87, "Desarrollador de software y soporte técnico", R_FG, 14, 600))
     p.append(txt(x - 4, 168, "Matthew Garay", R_FG, 70, 800, extra='letter-spacing="-2.5"'))
-    p.append(txt(x, 200, "Estudiante de Ingeniería en Sistemas Computacionales · TESCo", R_FG, 16, 600))
-    p.append(txt(x, 282, "Disponible para prácticas", R_SUB, 14))
+    p.append(txt(x, 200, "Ingeniero en Sistemas Computacionales", R_FG, 16, 600))
     # áreas
     ax = x
     for nombre, color in [("Mantenimiento", "#F59B23"), ("Soporte técnico", "#4CB3FF"),
