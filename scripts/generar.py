@@ -1,18 +1,18 @@
-"""Genera los gráficos SVG del perfil de GitHub con datos reales de la API.
+"""Genera el perfil de GitHub con estilo de app de música y datos reales de la API.
 
-Uso:   GITHUB_TOKEN=... python scripts/generar.py
-Salida: carpeta assets/
+Uso:    GITHUB_TOKEN=... python scripts/generar.py
+Salida: README.md y la carpeta assets/
 
-Secciones (estilo app de música):
-  artista.svg        encabezado con nombre, áreas y commits del año
-  acerca.svg         tarjeta "Acerca de" con descripción y cifras
-  playlist.svg       encabezado de la playlist de proyectos
-  pista-*.svg        una fila por proyecto
-  discografia.svg    título de la sección de áreas
-  album-*.svg        un álbum por área de trabajo
-  creditos.svg       stack técnico
-  resumen.svg        "Un año en GitHub": contribuciones, racha y lenguajes
-  barra.svg          barra de reproducción
+Piezas, de arriba abajo (se apilan y forman una sola ventana):
+  encabezado.svg   barra superior y página de artista
+  populares.svg    título y columnas de la lista
+  pista-NN.svg     una fila por proyecto, con enlace a su repositorio
+  discografia.svg  un álbum por área de trabajo
+  letra.svg        biografía en karaoke
+  creditos.svg     stack y tecnologías
+  resumen.svg      el año en GitHub
+  contacto.svg     título; contacto-*.svg, una fila con enlace por medio
+  barra.svg        reproductor
 """
 import json
 import os
@@ -20,61 +20,105 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
+import portadas
+from lienzo import (ANCHO, BLANCO, ELEVADO, GRIS, MARGEN, NEGRO, PANEL, REALCE, VERDE, Lienzo, envolver, medir, recortar)
+
 USUARIO = "Matthew-Garay"
-SALIDA = Path(__file__).resolve().parent.parent / "assets"
+RAIZ = Path(__file__).resolve().parent.parent
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
-DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 
-# ================================================================ datos fijos
-AREAS = {
-    "Mantenimiento": "#F59B23",
-    "Soporte técnico": "#4CB3FF",
-    "Programación": "#1ED760",
-    "Bases de datos": "#B49BFF",
-    "Redes": "#2DD4BF",
-    "Seguridad": "#FF6B8B",
-}
+# ================================================================ EDITA AQUÍ
+NOMBRE = "Matthew Garay"
+TITULAR = "Ingeniero en Sistemas Computacionales"
+WEB = "https://matthewgaray.dev"
 
-# repo, título, descripción corta, área, tecnologías, estado, icono, colores de portada
-# Orden: los destacados del portafolio primero.
+# Repositorio, título, descripción, área, etiqueta de lenguaje y portada (función de portadas.py).
+# La primera pista es la que suena en el reproductor.
 PISTAS = [
-    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad",
-     "Redes", "Python", "activo", "radar", ("#0F766E", "#062925")),
-    ("simulador-terminal", "Simulador de terminal", "CMD, PowerShell y Linux sin riesgo",
-     "Soporte técnico", "JavaScript", "demo", "terminal", ("#334155", "#0F172A")),
-    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando",
-     "Soporte técnico", "PowerShell", "release", "descarga", ("#B91C1C", "#3A0A0A")),
-    ("Portfolio-Matthew-Garay", "Matthew OS", "Mi portafolio con forma de escritorio Ubuntu",
-     "Programación", "JavaScript", "demo", "monitor", ("#C2410C", "#431407")),
-    ("SIDE-B", "SIDE-B", "Lo que suena en Windows, en un disco 3D",
-     "Programación", "JavaScript", "demo", "disco", ("#7C3AED", "#2E1065")),
-    ("MG-Toolkit", "MG Toolkit", "Limpieza y reparación de Windows 10 y 11",
-     "Mantenimiento", "Batchfile", "release", "llave", ("#EA580C", "#431407")),
-    ("qr-studio", "QR Studio", "Generador de QR con logo y colores",
-     "Programación", "JavaScript", "demo", "qr", ("#16A34A", "#052E16")),
-    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service sin avisos",
-     "Mantenimiento", "PowerShell", "activo", "llave-cifrado", ("#B45309", "#3B1D05")),
+    ("supportly", "Supportly", "Soporte remoto para Windows, sin cuentas", "Soporte técnico", "RUST", portadas.supportly),
+    ("rutas-cdmx", "Rutas CDMX", "Transporte público de la CDMX, sin conexión", "Programación", "TS", portadas.rutas),
+    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad", "Redes", "PY", portadas.weftscan),
+    ("simulador-terminal", "Simulador de terminal", "CMD, PowerShell y Linux sin riesgo", "Soporte técnico", "JS", portadas.simulador),
+    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando", "Soporte técnico", "PS", portadas.office),
+    ("SIDE-B", "SIDE-B", "Lo que suena en Windows, en un disco 3D", "Programación", "JS", portadas.side_b),
+    ("Portfolio-Matthew-Garay", "Matthew Garay OS", "Mi portafolio con forma de escritorio", "Programación", "JS", portadas.matthew_os),
+    ("MG-Toolkit", "MG Toolkit", "Limpieza y reparación de Windows 10 y 11", "Mantenimiento", "BAT", portadas.toolkit),
+    ("qr-studio", "QR Studio", "Generador de QR con logo y colores", "Programación", "JS", portadas.qr),
+    ("price-signal", "Price Signal", "Alertas de precios con extensión de Chrome", "Programación", "JS", portadas.precio),
+    ("museo-3d", "Museo 3D", "Museo de arte en el navegador con Three.js", "Programación", "HTML", portadas.museo),
+    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service sin avisos", "Mantenimiento", "PS", portadas.ags),
 ]
 
-PROYECTO_REPRODUCIENDO = "WeftScan"  # debe coincidir con el nombre de la barra de reproducción
+LETRA = [
+    "Perfil híbrido en TI: combino el desarrollo de software y las soluciones web con el soporte técnico.",
+    "Manejo bases de datos para el análisis y el mantenimiento de hardware y software.",
+    "Me distingo por un enfoque resolutivo y paciente: busco la causa raíz de cada problema y dejo la solución documentada.",
+]
 
-COLORES_LENGUAJE = {
-    "JavaScript": "#F1E05A", "TypeScript": "#3178C6", "Python": "#3572A5",
-    "PowerShell": "#5391FE", "Batch": "#C1F12E", "PHP": "#7A86B8",
-    "HTML": "#E34C26", "CSS": "#8F5FD0", "Rust": "#DEA584", "Dart": "#00B4AB",
-    "R": "#198CE7", "Shell": "#89E051", "Visual Basic .NET": "#945DB7",
-    "Prolog": "#C0475F", "Dockerfile": "#4A9FE0",
-}
+ALBUMES = [
+    ("Mantenimiento y reparación", portadas.mantenimiento, [
+        "Diagnóstico de fallas de hardware y software",
+        "Limpieza interna y mantenimiento preventivo",
+        "Cambio de componentes: RAM, SSD y discos",
+        "Formateo, respaldo y recuperación de datos",
+        "Optimización y reparación de Windows",
+    ]),
+    ("Soporte técnico", portadas.soporte, [
+        "Mesa de ayuda y atención a usuarios",
+        "Instalación de Windows, Office y controladores",
+        "Impresoras láser y térmicas",
+        "Redes LAN: cableado, VLAN y subneteo VLSM",
+        "Despliegue automatizado con PowerShell",
+    ]),
+    ("Programación", portadas.programacion, [
+        "Aplicaciones web con React, Vite y Tailwind",
+        "APIs REST con Node.js y Express",
+        "Autenticación JWT y permisos por rol",
+        "Tiempo real con Socket.IO y WebSockets",
+        "Aplicaciones de escritorio en Python",
+    ]),
+    ("Bases de datos", portadas.bases, [
+        "Modelado entidad-relación",
+        "Normalización hasta tercera forma normal",
+        "MySQL y SQL Server",
+        "Transacciones y control de concurrencia",
+        "Reportes y análisis con Power BI",
+    ]),
+    ("Redes", portadas.redes, [
+        "Cableado estructurado",
+        "Segmentación con VLAN",
+        "Subneteo VLSM",
+        "Topologías en Cisco Packet Tracer",
+        "Diagnóstico de conectividad",
+    ]),
+    ("Seguridad", portadas.seguridad, [
+        "Escaneo de puertos y hosts",
+        "Cifrado RSA y Diffie-Hellman",
+        "Control de acceso por rol",
+        "Respaldos automatizados",
+        "Parches y servicios innecesarios",
+    ]),
+]
 
-# ================================================================ estilos
-R_BG, R_PANEL, R_FG, R_SUB, R_VERDE, R_LINEA = "#121212", "#1E1E1E", "#FFFFFF", "#B3B3B3", "#1ED760", "#2A2A2A"
-SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
+CREDITOS = [
+    ("Backend y bases de datos", "Node.js, Express, PHP, Python, Java, C, C#, MySQL, SQL Server"),
+    ("Frontend y UI", "React, TypeScript, JavaScript, Tailwind CSS, Vite, HTML/CSS, Bootstrap, Flutter"),
+    ("Infraestructura y soporte TI", "Windows, Windows Server, Linux, PowerShell, Batch, TeamViewer, AWS, Cisco Packet Tracer"),
+    ("Herramientas", "Git, GitHub, VS Code, Visual Studio, Postman, Power BI, Excel"),
+]
+
+CONTACTO = [
+    ("web", "Página web", "matthewgaray.dev", WEB),
+    ("correo", "Correo", "1911.garay.perez@gmail.com", "mailto:1911.garay.perez@gmail.com"),
+    ("linkedin", "LinkedIn", "linkedin.com/in/matthewgarayperez", "https://linkedin.com/in/matthewgarayperez"),
+]
 
 
 # ================================================================ API
@@ -109,12 +153,11 @@ def cargar_datos():
     for nombre in nombres:
         d = graphql("""query($o:String!,$n:String!){repository(owner:$o,name:$n){
             defaultBranchRef{target{... on Commit{history{totalCount}}}}
-            releases(first:1,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName}}}}""",
+            latestRelease{tagName}}}""",
                     o=USUARIO, n=nombre)["repository"]
         ref = d["defaultBranchRef"]
         nombres[nombre]["_commits"] = ref["target"]["history"]["totalCount"] if ref else 0
-        rel = d["releases"]["nodes"]
-        nombres[nombre]["_version"] = rel[0]["tagName"] if rel else None
+        nombres[nombre]["_version"] = (d["latestRelease"] or {}).get("tagName")
 
     # lenguajes por bytes
     bytes_lenguaje = Counter()
@@ -137,132 +180,217 @@ def cargar_datos():
         "semanas": [sum(d["contributionCount"] for d in w["contributionDays"])
                     for w in c["contributionCalendar"]["weeks"]],
         "dias": dias,
+        "hoy": date.today(),
     }
 
 
-# ================================================================ SVG básico
-def txt(x, y, s, color, size, peso=400, fuente=SANS, extra=""):
-    return (f'<text x="{x:.1f}" y="{y:.1f}" fill="{color}" font-size="{size}" font-weight="{peso}" '
-            f'font-family="{fuente}" xml:space="preserve" {extra}>{escape(str(s))}</text>')
+# ================================================================ iconos (caja de 16 × 16)
+PLAY = "M3 1.7a.7.7 0 0 1 1.05-.6l10.9 6.3a.7.7 0 0 1 0 1.2L4.05 14.9A.7.7 0 0 1 3 14.3z"
+PAUSA = "M2.7 1a.7.7 0 0 0-.7.7v12.6c0 .4.3.7.7.7h2.6a.7.7 0 0 0 .7-.7V1.7A.7.7 0 0 0 5.3 1zm8 0a.7.7 0 0 0-.7.7v12.6c0 .4.3.7.7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7z"
+ANTERIOR = "M3.3 1a.7.7 0 0 1 .7.7v5.2L12.95 1.7A.7.7 0 0 1 14 2.3v11.4a.7.7 0 0 1-1.05.6L4 9.1v5.2a.7.7 0 0 1-1.4 0V1.7a.7.7 0 0 1 .7-.7z"
+SIGUIENTE = "M12.7 1a.7.7 0 0 0-.7.7v5.2L3.05 1.7A.7.7 0 0 0 2 2.3v11.4a.7.7 0 0 0 1.05.6L12 9.1v5.2a.7.7 0 0 0 1.4 0V1.7a.7.7 0 0 0-.7-.7z"
+ALEATORIO = "M1 4h2.6c1.2 0 2 .6 2.7 1.6l3.4 4.8c.7 1 1.5 1.6 2.7 1.6H15M1 12h2.6c1.2 0 2-.6 2.7-1.6l.7-1M9 6.6l.7-1C10.4 4.6 11.2 4 12.4 4H15M12.8 1.8L15 4l-2.2 2.2M12.8 9.8L15 12l-2.2 2.2"
+REPETIR = "M1 8V6.5A2.5 2.5 0 0 1 3.5 4H12.5M10.3 1.8L12.5 4l-2.2 2.2M15 8v1.5a2.5 2.5 0 0 1-2.5 2.5H3.5M5.7 14.2L3.5 12l2.2-2.2"
+LUPA = "M7 12.2A5.2 5.2 0 1 0 7 1.8a5.2 5.2 0 0 0 0 10.4zM10.8 10.8L14.5 14.5"
+CASA = "M2 6.8L8 2l6 4.8V14H10V9.5H6V14H2z"
+CAMPANA = "M8 1.8a4.3 4.3 0 0 0-4.3 4.3v3.2L2.2 12h11.6l-1.5-2.7V6.1A4.3 4.3 0 0 0 8 1.8zM6.4 14.2h3.2"
+AMIGOS = "M6 7.5A2.7 2.7 0 1 0 6 2.1a2.7 2.7 0 0 0 0 5.4zM1.2 13.8c0-2.6 2-4.3 4.8-4.3s4.8 1.7 4.8 4.3zM10.8 2.4a2.7 2.7 0 0 1 0 4.9M12.3 9.9c1.5.6 2.5 1.9 2.5 3.9"
+EXPLORAR = "M2 6.5h12M3.3 6.5l.9 7.5h7.6l.9-7.5M4.2 4h7.6M5.4 1.7h5.2"
+SALIR = "M6 3H3v10h10v-3M9 2.5h4.5V7M13.5 2.5L7.5 8.5"
+PALOMA = "M4.7 8.3l2.3 2.3 4.4-4.8"
+LETRAS = "M10.7 1.6a3.3 3.3 0 0 1 3.7 5.3 3.3 3.3 0 0 1-4.7.2L3.2 13.6 2 12.4 8.7 6a3.3 3.3 0 0 1 2-4.4z"
+COLA = "M1.5 3.2h13v3.6h-13zM1.5 10h13M1.5 13.3h13"
+PANTALLA = "M1.5 3h13v8h-13zM5 14h6"
+VOLUMEN = "M1.5 6v4h2.3L8 13V3L3.8 6zM10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.7 3.6a6 6 0 0 1 0 8.8"
 
 
-def svg(w, h, contenido, etiqueta, estilo="", defs=""):
-    # Lienzo oscuro en todas las piezas: sin esto el texto blanco se pierde en modo claro.
-    fondo = f'<rect width="{w}" height="{h}" rx="12" fill="{R_BG}"/>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-label="{escape(etiqueta)}"><style>{estilo}</style><defs>{defs}</defs>{fondo}{contenido}</svg>')
+def miles(n):
+    return f"{n:,}"
 
 
-def envolver(texto, max_chars):
-    lineas, actual = [], ""
-    for p in texto.split():
-        if actual and len(actual) + 1 + len(p) > max_chars:
-            lineas.append(actual)
-            actual = p
-        else:
-            actual = f"{actual} {p}".strip()
-    return lineas + ([actual] if actual else [])
+def fecha_local(iso):
+    """Día en la Ciudad de México (UTC-6, sin horario de verano)."""
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-6))).date()
 
 
 def fecha_corta(d):
     return f"{d.day} {MESES[d.month - 1]} {d.year}"
 
 
-# ================================================================ portadas
-ICONOS = {
-    "ticket": '<path d="M22 32h56v10a8 8 0 0 0 0 16v10H22V58a8 8 0 0 0 0-16z"/><path d="M38 50l8 8 16-16"/>',
-    "radar": '<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="16"/><path d="M50 50L70 30"/><circle cx="62" cy="58" r="3" fill="#fff"/>',
-    "llave": '<path d="M62 24a14 14 0 0 0-14 18L26 64a6 6 0 0 0 8 8l22-22a14 14 0 0 0 18-14l-9 9-8-2-2-8z"/>',
-    "descarga": '<path d="M50 22v36M36 46l14 14 14-14M26 64v12h48V64"/>',
-    "campana": '<path d="M34 64V48a16 16 0 0 1 32 0v16l6 6H28zM44 74a6 6 0 0 0 12 0"/><path d="M24 24l52 52"/>',
-    "carrito": '<path d="M22 28h10l8 32h32l6-22H36"/><circle cx="44" cy="72" r="4"/><circle cx="66" cy="72" r="4"/>',
-    "chat": '<path d="M24 30h38v26H40l-10 8v-8h-6z"/><path d="M68 42h8v24h-6v8l-10-8H44v-4"/>',
-    "qr": ('<rect x="26" y="26" width="18" height="18"/><rect x="56" y="26" width="18" height="18"/>'
-           '<rect x="26" y="56" width="18" height="18"/><path d="M56 56h6v6h-6zM68 62h6v12h-12v-6"/>'),
-    "red": ('<circle cx="50" cy="28" r="7"/><circle cx="28" cy="68" r="7"/><circle cx="72" cy="68" r="7"/>'
-            '<circle cx="50" cy="56" r="5"/><path d="M50 35v16M45 59l-12 6M55 59l12 6"/>'),
-    "llave-cifrado": '<rect x="30" y="46" width="40" height="30" rx="4"/><path d="M38 46v-8a12 12 0 0 1 24 0v8M50 58v8"/>',
-    "terminal": '<rect x="20" y="24" width="60" height="52" rx="5"/><path d="M32 42l10 8-10 8M48 60h16"/>',
-    "disco": '<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="7"/><path d="M50 30a20 20 0 0 1 20 20"/>',
-    "monitor": '<rect x="22" y="26" width="56" height="38" rx="3"/><path d="M40 76h20M50 64v12"/><path d="M44 36l14 8-6 2 4 7-3 1-4-7-5 4z" fill="#fff"/>',
-}
+def boton_play(l, cx, cy, r, color=VERDE, icono=PLAY):
+    l.circulo(cx, cy, r, color)
+    t = r * .86
+    l.trazo(cx - t / 2 + (r * .04 if icono is PLAY else 0), cy - t / 2, icono, NEGRO, tam=t)
 
 
-def portada(x, y, tam, icono, colores, uid, radio=4):
-    c1, c2 = colores
-    escala = tam / 100
-    return (f'<defs><linearGradient id="g{uid}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>'
-            f'<rect x="{x}" y="{y}" width="{tam}" height="{tam}" rx="{radio}" fill="url(#g{uid})"/>'
-            f'<g transform="translate({x} {y}) scale({escala})" fill="none" stroke="#fff" '
-            f'stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{ICONOS[icono]}</g>')
+def ecualizador(l, x, y, alto=14):
+    l.estilos.append(".e{transform-box:fill-box;transform-origin:bottom;animation:e 1s ease-in-out infinite alternate}"
+                     "@keyframes e{0%{transform:scaleY(.25)}40%{transform:scaleY(.9)}70%{transform:scaleY(.45)}to{transform:scaleY(1)}}"
+                     "@media(prefers-reduced-motion:reduce){.e{animation:none}}")
+    for i, demora in enumerate((0, -.7, -.35, -.9)):
+        l.rect(x + i * 4, y, 2.6, alto, VERDE, extra=f'class="e" style="animation-delay:{demora}s"')
 
 
-# ================================================================ playlist
-COLS = {"num": 40, "img": 60, "titulo": 124, "area": 440, "tec": 600, "fin": 852}
+# ================================================================ piezas
+def encabezado(d):
+    l = Lienzo(494, f"{NOMBRE}, {TITULAR}. {miles(d['contribuciones'])} contribuciones en el último año.", arriba=True)
+    l.rect(0, 12, ANCHO, 52, NEGRO)
+    l.rect(MARGEN, 0, ANCHO - 2 * MARGEN, 20, NEGRO)
+    # barra superior
+    l.add(portadas.logo(20, 14, 36))
+    l.circulo(238, 32, 22, ELEVADO)
+    l.trazo(227, 21, CASA, BLANCO, tam=22)
+    l.rect(268, 10, 372, 44, ELEVADO, 22)
+    l.trazo(282, 22, LUPA, GRIS, tam=20, relleno=False)
+    l.txt(312, 37.5, "¿Qué quieres reproducir?", 15, 400, GRIS)
+    l.rect(590, 20, 1, 24, "#7C7C7C")
+    l.trazo(604, 22, EXPLORAR, GRIS, tam=20, relleno=False)
+    l.trazo(742, 23, CAMPANA, GRIS, tam=18, relleno=False)
+    l.trazo(780, 23, AMIGOS, GRIS, tam=18, relleno=False)
+    l.circulo(840, 32, 22, ELEVADO)
+    l.circulo(840, 32, 15, "#E2683C")
+    l.txt(840, 37, "M", 14, 700, NEGRO, "centro")
+
+    # portada del artista: el logo como monumento en el atardecer del portafolio
+    y0, yh = 64, 318
+    corte = l.recorte(MARGEN, y0, ANCHO - 2 * MARGEN, 440, 8)
+    cielo = l.degradado((0, "#2A1638", 1), (.45, "#7A2C55", 1), (.8, "#E2683C", 1), (1, "#F2A65A", 1))
+    sombra = l.degradado((0, "#000", 0), (.5, "#000", .06), (1, "#000", .34))
+    tinte = l.degradado((0, "#4E1E2E", 1), (1, PANEL, 1))
+    l.add(f'<g {corte}><rect x="0" y="{y0}" width="880" height="{yh}" fill="{cielo}"/>'
+          f'<circle cx="746" cy="222" r="92" fill="#FFD08A" fill-opacity=".9"/>'
+          f'<path d="M0 300q150-54 330-14t300-22 250 4v130H0z" fill="#A8433F"/>'
+          + portadas.logo(614, 84, 264, None, "#FFF", "#FFF")
+          + f'<path d="M0 330q200-60 420-16t460-34v110H0z" fill="#6B2A3C"/>'
+          f'<path d="M0 362q240-44 470-10t410-24v60H0z" fill="#3A1522"/>'
+          f'<rect x="0" y="{y0}" width="880" height="{yh}" fill="{sombra}"/>'
+          f'<rect x="0" y="{y0 + yh}" width="880" height="112" fill="{tinte}"/></g>')
+    l.txt(32, 246, TITULAR, 17, 600)
+    l.txt(29, 322, NOMBRE, 82, 900, espaciado=-3)
+    l.txt(32, 360, f"{miles(d['contribuciones'])} contribuciones en el último año", 17, 500)
+
+    # acciones
+    cy = 438
+    boton_play(l, 60, cy, 28)
+    l.trazo(112, cy - 15, ALEATORIO, VERDE, tam=30, relleno=False, grosor=1.3)
+    l.circulo(127, cy + 23, 2, VERDE)
+    l.rect(168.5, cy - 16.5, 84, 33, "none", 16.5, 'stroke="#7C7C7C"')
+    l.txt(210.5, cy + 5, "Seguir", 14, 700, ancla="centro")
+    for i in range(3):
+        l.circulo(282 + i * 8, cy, 2.3, GRIS)
+    return l
 
 
-def svg_playlist(total_commits):
-    W, H = 880, 230
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="url(#pl)"/>']
-    # mosaico de portadas
-    for i, pista in enumerate(PISTAS[:4]):
-        x, y = 32 + (i % 2) * 80, 28 + (i // 2) * 80
-        p.append(portada(x, y, 80, pista[6], pista[7], f"m{i}", 0))
-    p.append(txt(214, 52, "Playlist pública", R_FG, 13, 600))
-    p.append(txt(210, 108, "Proyectos", R_FG, 54, 800, extra='letter-spacing="-1.5"'))
-    p.append(txt(214, 144, "Soporte, mantenimiento, redes, programación y bases de datos.", R_SUB, 14.5))
-    p.append(txt(214, 172, f"Matthew Garay  •  {len(PISTAS)} proyectos  •  {total_commits} commits", R_FG, 13.5, 500))
-    yc = 214
-    p.append(txt(COLS["num"], yc, "#", R_SUB, 13, extra='text-anchor="end"'))
-    p.append(txt(COLS["titulo"], yc, "Título", R_SUB, 13))
-    p.append(txt(COLS["area"], yc, "Área", R_SUB, 13))
-    p.append(txt(COLS["tec"], yc, "Tecnologías", R_SUB, 13))
-    p.append(txt(COLS["fin"], yc, "Estado", R_SUB, 13, extra='text-anchor="end"'))
-    p.append(f'<line x1="24" x2="{W - 24}" y1="{H - 4}" y2="{H - 4}" stroke="{R_LINEA}"/>')
-    defs = (f'<linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3B2A"/>'
-            f'<stop offset="1" stop-color="{R_BG}"/></linearGradient>')
-    # botón de reproducción verde en el encabezado de la playlist
-    p.append(f'<circle cx="{W - 64}" cy="112" r="26" fill="{R_VERDE}"/>'
-             f'<path d="M{W - 72} 98v28l22-14z" fill="#000"/>')
-    return svg(W, H, "".join(p), "Playlist de proyectos", defs=defs)
+# columnas de la lista
+COL = {"num": 44, "img": 60, "titulo": 114, "area": 492, "fecha": 634, "fin": 848}
 
 
-def recortar(s, n):
-    return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+def populares():
+    l = Lienzo(92, "Populares: proyectos públicos")
+    l.txt(32, 34, "Populares", 24, 700, espaciado=-.4)
+    y = 72
+    l.txt(COL["num"], y, "#", 14, 400, GRIS, "der")
+    for clave, t in (("titulo", "Título"), ("area", "Álbum"), ("fecha", "Actualizado")):
+        l.txt(COL[clave], y, t, 14, 400, GRIS)
+    l.txt(COL["fin"], y, "Commits", 14, 400, GRIS, "der")
+    l.rect(24, 84, ANCHO - 48, 1, REALCE)
+    return l
 
 
-def svg_pista(i, pista, repo):
-    W, H = 880, 64
-    nombre_repo, titulo, desc, area, tec, estado, icono, colores = pista
-    p = [f'<rect width="{W}" height="{H}" fill="{R_BG}"/>']
-    # La fila que suena debe ser la misma que muestra la barra de reproducción
-    sonando = nombre_repo == PROYECTO_REPRODUCIENDO
-    if sonando:
-        for k, (x, retraso) in enumerate([(28, 0), (33.5, .35), (39, .7)]):
-            p.append(f'<rect class="eq" style="animation-delay:{retraso}s" x="{x}" y="26" width="3.5" '
-                     f'height="16" rx="1" fill="{R_VERDE}"/>')
+def pista(i, datos, repo):
+    _, titulo, desc, area, lenguaje, dibujo = datos
+    l = Lienzo(58, f"{i}. {titulo}: {desc}")
+    suena = i == 1
+    if suena:
+        l.rect(16, 1, ANCHO - 32, 56, REALCE, 4)
+        ecualizador(l, 29, 21)
     else:
-        p.append(txt(COLS["num"], 38, i, R_SUB, 15, extra='text-anchor="end"'))
-    p.append(portada(COLS["img"], 8, 48, icono, colores, f"p{i}"))
-    p.append(txt(COLS["titulo"], 29, titulo, R_VERDE if sonando else R_FG, 16, 600))
-    p.append(txt(COLS["titulo"], 49, recortar(desc, 46), R_SUB, 13))
-    p.append(f'<circle cx="{COLS["area"] + 4}" cy="{34}" r="4" fill="{AREAS[area]}"/>')
-    p.append(txt(COLS["area"] + 14, 38.5, area, R_SUB, 13.5))
-    p.append(txt(COLS["tec"], 38.5, recortar(tec, 26), R_SUB, 13.5))
-    if estado == "release":
-        estado = repo.get("_version") or "release"
-    color = {"en desarrollo": "#F59B23", "académico": R_SUB}.get(estado, R_VERDE)
-    p.append(txt(COLS["fin"], 31, estado, color, 13, 600, extra='text-anchor="end"'))
-    p.append(txt(COLS["fin"], 50, f"{repo.get('_commits', 0)} commits", R_SUB, 12, extra='text-anchor="end"'))
-    estilo = ("" if not sonando else
-              ".eq{transform-box:fill-box;transform-origin:center bottom;animation:eq 1.1s ease-in-out infinite}"
-              "@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}"
-              "@media (prefers-reduced-motion:reduce){.eq{animation:none}}")
-    return svg(W, H, "".join(p), f"{i}. {titulo}: {desc}", estilo)
+        l.txt(COL["num"], 34, i, 16, 400, GRIS, "der")
+    portadas.poner(l, dibujo, COL["img"], 9, 40)
+    x = l.txt(COL["titulo"], 26, titulo, 16, 500, VERDE if suena else BLANCO)
+    version = repo.get("_version") or ""
+    if version.startswith("v"):  # las etiquetas que no son versiones (datos-…) no se muestran
+        w = medir(version, 11, 600) + 14
+        l.rect(x + 8.5, 12.5, w, 18, "none", 9, 'stroke="#7C7C7C"')
+        l.txt(x + 8.5 + w / 2, 25.3, version, 11, 600, GRIS, "centro")
+    w = medir(lenguaje, 9, 700) + 8
+    l.rect(COL["titulo"], 33.5, w, 14, GRIS, 2)
+    l.txt(COL["titulo"] + w / 2, 43.7, lenguaje, 9, 700, NEGRO, "centro")
+    x = COL["titulo"] + w + 6
+    l.txt(x, 45.5, recortar(desc, 14, 400, COL["area"] - 14 - x), 14, 400, GRIS)
+    l.txt(COL["area"], 34, area, 14, 400, GRIS)
+    if repo.get("pushed_at"):
+        l.txt(COL["fecha"], 34, fecha_corta(fecha_local(repo["pushed_at"])), 14, 400, GRIS)
+    l.txt(COL["fin"], 34, miles(repo.get("_commits", 0)), 14, 400, GRIS, "der")
+    return l
 
 
-# ================================================================ resumen anual
+def discografia():
+    alto = 314
+    filas = (len(ALBUMES) + 1) // 2
+    l = Lienzo(76 + filas * alto, "Discografía: " + ". ".join(f"{t}: {', '.join(p)}" for t, _, p in ALBUMES))
+    l.txt(32, 54, "Discografía", 24, 700, espaciado=-.4)
+    l.txt(ANCHO - 32, 53, "Mostrar todo", 14, 700, GRIS, "der")
+    for i, (titulo, dibujo, temas) in enumerate(ALBUMES):
+        x, y = 32 + (i % 2) * 420, 80 + (i // 2) * alto
+        portadas.poner(l, dibujo, x, y, 112, 6)
+        lineas = envolver(titulo, 24, 800, 260)
+        yt = y + (52 if len(lineas) == 1 else 34)
+        for j, linea in enumerate(lineas):
+            l.txt(x + 128, yt + j * 27, linea, 24, 800, espaciado=-.5)
+        l.txt(x + 128, yt + len(lineas) * 27, f"Álbum • 2026 • {len(temas)} canciones", 14, 400, GRIS)
+        for j, tema in enumerate(temas):
+            yf = y + 142 + j * 30
+            l.txt(x + 16, yf, j + 1, 14.5, 400, GRIS, "der")
+            l.txt(x + 34, yf, recortar(tema, 15, 500, 350), 15, 500)
+    return l
+
+
+def letra():
+    tam, salto = 30, 41
+    lineas = [(k, t) for k, frase in enumerate(LETRA) for t in envolver(frase, tam, 800, ANCHO - 112)]
+    alto = 96 + (len(lineas) - 1) * salto + (len(LETRA) - 1) * 14 + 40
+    l = Lienzo(alto + 16, "Acerca de mí. " + " ".join(LETRA))
+    l.rect(24, 0, ANCHO - 48, alto, "#2D6DB2", 8)
+    l.txt(52, 42, "Letra", 17, 700)
+    l.circulo(824, 36, 16, NEGRO, 'fill-opacity=".3"')
+    l.trazo(816, 28, LETRAS, BLANCO)
+    y, paso, total = 96, 2.4, 2.4 * (len(lineas) + 3)
+    for i, (k, t) in enumerate(lineas):
+        ini = i * paso / total * 100
+        l.estilos.append(f".l{i}{{animation:l{i} {total:g}s linear infinite}}@keyframes l{i}{{0%,{ini:.1f}%{{fill:#0B2747}}{ini + 1.5:.1f}%,98%{{fill:#FFF}}to{{fill:#0B2747}}}}"
+                         if i else ".l0{fill:#FFF}")
+        l.txt(52, y + i * salto + k * 14, t, tam, 800, espaciado=-.5, clase=f"l{i}")
+    l.estilos.append("@media(prefers-reduced-motion:reduce){g{animation:none!important}}")
+    return l
+
+
+def creditos():
+    tecs = json.loads((Path(__file__).parent / "tecnologias.json").read_text(encoding="utf-8"))
+    col = (ANCHO - 64 - 32) / 2
+    bloques = [(rol, envolver(t, 15, 400, col)) for rol, t in CREDITOS]
+    altos = [max(len(b[1]) for b in bloques[i:i + 2]) * 21 + 48 for i in range(0, len(bloques), 2)]
+    y_tec = 76 + sum(altos) + 12
+    filas = -(-len(tecs) // 6)
+    l = Lienzo(int(y_tec + 20 + filas * 56 + 16), "Créditos. " + ". ".join(f"{r}: {t}" for r, t in CREDITOS))
+    l.txt(32, 44, "Créditos", 24, 700, espaciado=-.4)
+    for i, (rol, lineas) in enumerate(bloques):
+        x, y = 32 + (i % 2) * (col + 32), 84 + sum(altos[:i // 2])
+        l.txt(x, y, rol, 16, 600)
+        for j, linea in enumerate(lineas):
+            l.txt(x, y + 23 + j * 21, linea, 15, 400, GRIS)
+    w = (ANCHO - 64 - 5 * 8) / 6
+    for i, t in enumerate(tecs):
+        x, y = 32 + (i % 6) * (w + 8), y_tec + (i // 6) * 56
+        corte = l.recorte(x, y, w, 48, 4)
+        l.add(f'<g {corte}><rect x="{x:g}" y="{y:g}" width="{w:g}" height="48" fill="{REALCE}"/><rect x="{x:g}" y="{y:g}" width="44" height="48" fill="{t["color"]}"/></g>')
+        lado = 24 * min(t["factor"], 1.35)
+        l.trazo(x + 22 - lado / 2, y + 24 - lado / 2, t["trazo"], BLANCO, caja=24, tam=lado)
+        l.txt(x + 52, y + 29, t["nombre"], min(13.5, 13.5 * (w - 60) / medir(t["nombre"], 13.5, 700)), 700)
+    return l
+
+
+# ================================================================ resumen del año
 def rachas(dias):
     mayor = actual = 0
     for _, n in dias:
@@ -277,430 +405,137 @@ def rachas(dias):
     return mayor, hoy
 
 
-def svg_resumen(d):
-    W, H = 880, 520
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="url(#rs)"/>']
-    p.append(txt(32, 58, "Un año en GitHub", R_FG, 36, 800, extra='letter-spacing="-1"'))
-    p.append(txt(32, 84, "Contribuciones en GitHub durante los últimos 12 meses", R_SUB, 14.5))
-
-    # forma de onda semanal
+def resumen(d):
+    l = Lienzo(580, f"Mi año en GitHub: {miles(d['commits_anio'])} commits, {miles(d['contribuciones'])} contribuciones")
+    l.txt(32, 44, "Mi resumen del año", 24, 700, espaciado=-.4)
+    y = 64
+    # commits y actividad por semana
+    l.rect(24, y, 512, 348, "#CDF564", 8)
+    l.txt(48, y + 40, "En los últimos 12 meses hice", 19, 700, NEGRO)
+    l.txt(42, y + 142, miles(d["commits_anio"]), 124, 900, NEGRO, espaciado=-6)
+    l.txt(48, y + 188, "commits", 30, 900, NEGRO, espaciado=-.6)
     semanas = d["semanas"]
-    maxv = max(semanas) or 1
-    x0, ancho, centro, alto = 32, W - 64, 176, 66
-    paso = ancho / len(semanas)
-    barras = []
+    maximo, base, paso = max(semanas) or 1, y + 312, 464 / len(semanas)
     for i, v in enumerate(semanas):
-        h = max(2, alto * (v / maxv) ** 0.6)
-        op = 1 if v else 0.35
-        barras.append(f'<rect x="{x0 + i * paso + 1:.1f}" y="{centro - h:.1f}" width="{paso - 2.5:.1f}" '
-                      f'height="{2 * h:.1f}" rx="{min(2.5, (paso - 2.5) / 2):.1f}" fill="{R_VERDE}" opacity="{op}"/>')
-    p.append("".join(barras))
-    # meses
-    inicio = d["dias"][0][0]
-    vistos = set()
-    for i in range(len(semanas)):
-        dia = d["dias"][min(i * 7, len(d["dias"]) - 1)][0]
-        if dia.month not in vistos and dia.day <= 7:
-            vistos.add(dia.month)
-            p.append(txt(x0 + i * paso, centro + alto + 24, MESES[dia.month - 1], R_SUB, 11.5))
-    _ = inicio
-
-    # cifras
-    mayor, actual = rachas(d["dias"])
+        h = max(3, 100 * (v / maximo) ** .6)
+        l.rect(48 + i * paso, base - h, paso - 2.4, h, NEGRO, 1.5)
+    anterior = None
+    for i in range(0, len(semanas), 4):
+        mes = d["dias"][min(i * 7, len(d["dias"]) - 1)][0].month
+        if mes != anterior and 48 + i * paso < 490:
+            l.txt(48 + i * paso, base + 20, MESES[mes - 1], 12.5, 600, NEGRO)
+        anterior = mes
+    # lenguajes
+    l.rect(544, y, 312, 348, "#4100F5", 8)
+    l.txt(568, y + 40, "Lenguajes más usados", 19, 700)
+    total = sum(b for _, b in d["lenguajes"]) or 1
+    for i, (nombre, b) in enumerate(d["lenguajes"][:5]):
+        yf = y + 94 + i * 52
+        l.txt(568, yf, i + 1, 34, 900, "#CDF564")
+        l.txt(604, yf - 3, nombre, 25, 800, espaciado=-.5)
+        l.txt(832, yf - 3, f"{b * 100 / total:.0f} %", 17, 700, "#CDF564", "der")
+    # datos sueltos
+    mayor, _ = rachas(d["dias"])
     por_dia = Counter()
     for f, n in d["dias"]:
         por_dia[f.weekday()] += n
-    dia_fav = DIAS[por_dia.most_common(1)[0][0]] if por_dia else "-"
-    cifras = [(d["commits_anio"], "commits"), (d["contribuciones"], "contribuciones"),
-              (f"{mayor} días", "racha más larga"), (dia_fav.capitalize(), "día más productivo")]
-    y = 318
-    cw = (W - 64) / 4
-    for i, (n, etiqueta) in enumerate(cifras):
-        x = 32 + i * cw
-        p.append(txt(x, y, n, R_FG, 34, 800, extra='letter-spacing="-1"'))
-        p.append(txt(x, y + 24, etiqueta, R_SUB, 13))
-
-    # lenguajes
-    y = 392
-    p.append(f'<line x1="32" x2="{W - 32}" y1="{y - 22}" y2="{y - 22}" stroke="{R_LINEA}"/>')
-    p.append(txt(32, y + 6, "Lenguajes más usados", R_FG, 16, 700))
-    total = sum(b for _, b in d["lenguajes"]) or 1
-    top = d["lenguajes"][:5]
-    col_w = (W - 64) / 5
-    for i, (lang, b) in enumerate(top):
-        x = 32 + i * col_w
-        pct = b * 100 / total
-        p.append(txt(x, y + 44, f"{i + 1}", R_SUB, 22, 800))
-        p.append(txt(x + 26, y + 44, lang, R_FG, 15, 600))
-        p.append(f'<rect x="{x}" y="{y + 60}" width="{col_w - 24:.1f}" height="4" rx="2" fill="#333"/>')
-        p.append(f'<rect x="{x}" y="{y + 60}" width="{(col_w - 24) * b / top[0][1]:.1f}" '
-                 f'height="4" rx="2" fill="{COLORES_LENGUAJE.get(lang, R_VERDE)}"/>')
-        p.append(txt(x, y + 84, f"{pct:.0f} % del código", R_SUB, 12))
-    p.append(txt(W - 32, H - 18, f"{len(d['repos'])} proyectos públicos  •  actualizado el {fecha_corta(date.today())}",
-                 "#7A7A7A", 11.5, extra='text-anchor="end"'))
-    defs = ('<radialGradient id="rs" cx="0.85" cy="0" r="0.9"><stop offset="0" stop-color="#1ED760" stop-opacity=".22"/>'
-            '<stop offset="1" stop-color="#1ED760" stop-opacity="0"/></radialGradient>')
-    return svg(W, H, "".join(p), f"Un año en GitHub: {d['commits_anio']} commits, racha de {mayor} días", defs=defs)
+    favorito = DIAS[por_dia.most_common(1)[0][0]]
+    w = (ANCHO - 48 - 16) / 3
+    for i, (color, rotulo, valor) in enumerate((("#FF4632", "Racha más larga", f"{mayor} días"), ("#F59BC6", "Mi día más productivo", favorito),
+                                                ("#FFC864", "Contribuciones", miles(d["contribuciones"])))):
+        x = 24 + i * (w + 8)
+        l.rect(x, y + 356, w, 112, color, 8)
+        l.txt(x + 20, y + 388, rotulo, 16, 700, NEGRO)
+        l.txt(x + 18, y + 444, valor, 46, 900, NEGRO, espaciado=-1.6)
+    l.txt(ANCHO - 24, 562, f"Actualizado el {fecha_corta(d['hoy'])}", 13, 400, GRIS, "der")
+    return l
 
 
-# ================================================================ página de artista
-# Cambia a True cuando subas una foto real a tu perfil de GitHub.
-USAR_FOTO = False
-
-ICONOS.update({
-    "candado": '<rect x="26" y="46" width="48" height="34" rx="6"/><path d="M36 46V36a14 14 0 0 1 28 0v10"/>',
-    "codigo": '<path d="M38 32L20 50l18 18M62 32l18 18-18 18M55 26L45 74"/>',
-    "base": ('<ellipse cx="50" cy="28" rx="24" ry="8"/><path d="M26 28v44c0 4 11 8 24 8s24-4 24-8V28"/>'
-             '<path d="M26 50c0 4 11 8 24 8s24-4 24-8"/>'),
-    "soporte": ('<path d="M26 56v-8a24 24 0 0 1 48 0v8"/><rect x="20" y="54" width="12" height="18" rx="4"/>'
-                '<rect x="68" y="54" width="12" height="18" rx="4"/><path d="M74 72c0 6-8 8-18 8"/>'),
-})
-
-ALBUMES = [
-    ("Mantenimiento y reparación", "llave", ("#EA580C", "#431407"), [
-        "Diagnóstico de fallas de hardware y software",
-        "Limpieza interna y mantenimiento preventivo",
-        "Cambio de componentes: RAM, SSD y discos",
-        "Formateo, respaldo y recuperación de datos",
-        "Optimización y reparación de Windows",
-    ]),
-    ("Soporte técnico", "soporte", ("#2563EB", "#0B1E4A"), [
-        "Mesa de ayuda y atención a usuarios",
-        "Instalación de Windows, Office y controladores",
-        "Impresoras láser y térmicas",
-        "Redes LAN: cableado, VLAN y subneteo VLSM",
-        "Despliegue automatizado con PowerShell",
-    ]),
-    ("Programación", "codigo", ("#16A34A", "#052E16"), [
-        "Aplicaciones web con React, Vite y Tailwind",
-        "APIs REST con Node.js y Express",
-        "Autenticación JWT y permisos por rol",
-        "Tiempo real con Socket.IO y WebSockets",
-        "Aplicaciones de escritorio en Python",
-    ]),
-    ("Bases de datos", "base", ("#7C3AED", "#2E1065"), [
-        "Modelado entidad-relación",
-        "Normalización hasta tercera forma normal",
-        "MySQL y SQL Server",
-        "Transacciones y control de concurrencia",
-        "Reportes y análisis con Power BI",
-    ]),
-    ("Redes", "red", ("#0D9488", "#042F2E"), [
-        "Cableado estructurado",
-        "Segmentación con VLAN",
-        "Subneteo VLSM",
-        "Topologías en Cisco Packet Tracer",
-        "Diagnóstico de conectividad",
-    ]),
-    ("Seguridad", "candado", ("#BE123C", "#4C0519"), [
-        "Escaneo de puertos y hosts",
-        "Cifrado RSA y Diffie-Hellman",
-        "Control de acceso por rol",
-        "Respaldos automatizados",
-        "Parches y servicios innecesarios",
-    ]),
-]
-
-
-def foto_base64():
-    if not USAR_FOTO:
-        return None
-    try:
-        req = urllib.request.Request(f"https://github.com/{USUARIO}.png?size=360",
-                                     headers={"User-Agent": "perfil-generador"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            import base64
-            return base64.b64encode(r.read()).decode()
-    except Exception:
-        return None
-
-
-def svg_artista(d):
-    W, H = 880, 372
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="url(#art)"/>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="url(#luz)"/>']
-    cx, cy, r = 130, 160, 92
-    foto = foto_base64()
-    p.append(f'<circle cx="{cx}" cy="{cy + 6}" r="{r}" fill="#000" opacity=".35"/>')
-    if foto:
-        p.append(f'<image href="data:image/png;base64,{foto}" x="{cx - r}" y="{cy - r}" width="{2 * r}" '
-                 f'height="{2 * r}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>')
-    else:
-        p.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#mono)"/>')
-        p.append(txt(cx, cy + 22, "MG", R_FG, 64, 800, extra='text-anchor="middle" letter-spacing="-2"'))
-    x = 262
-    # Mismo titular que el portafolio y la bio. Sin insignia de "verificado": no es una verificación real.
-    p.append(txt(x, 87, "Desarrollador de software y soporte técnico", R_FG, 14, 600))
-    p.append(txt(x - 4, 168, "Matthew Garay", R_FG, 70, 800, extra='letter-spacing="-2.5"'))
-    p.append(txt(x, 200, "Ingeniero en Sistemas Computacionales", R_FG, 16, 600))
-    # áreas
-    ax = x
-    for nombre, color in [("Mantenimiento", "#F59B23"), ("Soporte técnico", "#4CB3FF"),
-                          ("Programación", "#1ED760"), ("Bases de datos", "#B49BFF")]:
-        ancho = len(nombre) * 13 * 0.56 + 34
-        p.append(f'<rect x="{ax}" y="226" width="{ancho:.0f}" height="30" rx="15" fill="#000" fill-opacity=".35" '
-                 f'stroke="#fff" stroke-opacity=".18"/>')
-        p.append(f'<circle cx="{ax + 15}" cy="241" r="4.5" fill="{color}"/>')
-        p.append(txt(ax + 26, 245.5, nombre, R_FG, 13, 600))
-        ax += ancho + 8
-    # controles
-    y = 316
-    p.append(f'<circle cx="68" cy="{y}" r="28" fill="{R_VERDE}"/><path d="M60 {y - 13}v26l21-13z" fill="#000"/>')
-    p.append(f'<rect x="116" y="{y - 16}" width="84" height="32" rx="16" fill="none" stroke="#fff" stroke-opacity=".6"/>')
-    p.append(txt(158, y + 5, "Seguir", R_FG, 13.5, 700, extra='text-anchor="middle"'))
-    p.append(f'<rect x="212" y="{y - 16}" width="110" height="32" rx="16" fill="none" stroke="#fff" stroke-opacity=".6"/>')
-    p.append(txt(267, y + 5, "Compartir", R_FG, 13.5, 700, extra='text-anchor="middle"'))
-    p.append(f'<g fill="{R_SUB}"><circle cx="340" cy="{y}" r="2.5"/><circle cx="350" cy="{y}" r="2.5"/>'
-             f'<circle cx="360" cy="{y}" r="2.5"/></g>')
-    defs = (f'<linearGradient id="art" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F5132"/>'
-            f'<stop offset=".75" stop-color="{R_BG}"/></linearGradient>'
-            f'<radialGradient id="luz" cx=".15" cy=".1" r=".7"><stop offset="0" stop-color="#1ED760" stop-opacity=".28"/>'
-            f'<stop offset="1" stop-color="#1ED760" stop-opacity="0"/></radialGradient>'
-            f'<linearGradient id="mono" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1ED760"/>'
-            f'<stop offset="1" stop-color="#0B4F2B"/></linearGradient>'
-            f'<clipPath id="av"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>')
-    return svg(W, H, "".join(p), "Matthew Garay: soporte técnico, mantenimiento, programación y bases de datos", defs=defs)
-
-
-BIO = [
-    "Perfil híbrido en TI: combino el desarrollo de software y las soluciones web con el soporte técnico. "
-    "Manejo bases de datos para el análisis y el mantenimiento de hardware y software.",
-    "Me distingo por un enfoque resolutivo y paciente: busco la causa raíz de cada problema "
-    "y dejo la solución documentada.",
-    "Especialidad principal: desarrollo de software y soporte técnico.",
-]
-
-
-def svg_acerca(d, n_proyectos):
-    W = 880
-    cx0, cy0, cw = 32, 74, W - 64
-    cifras = [(str(d["commits_anio"]), "commits en el último año"),
-              (str(n_proyectos), "proyectos públicos"),  # sin contar este repo de perfil
-              (str(len(ALBUMES)), "áreas de trabajo")]
-    lineas = [envolver(par, 92) for par in BIO]
-    alto_bio = sum(len(l) * 24 for l in lineas) + (len(lineas) - 1) * 12
-    ch = 28 + 100 + alto_bio + 30
-    H = int(cy0 + ch + 32)
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
-         txt(32, 50, "Acerca de", R_FG, 24, 800, extra='letter-spacing="-.5"'),
-         f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="10" fill="url(#ac)"/>',
-         f'<g clip-path="url(#acc)" opacity=".5">'
-         f'<circle cx="{cx0 + cw - 90}" cy="{cy0 + 40}" r="120" fill="#F59B23" opacity=".35"/>'
-         f'<circle cx="{cx0 + cw - 10}" cy="{cy0 + 130}" r="110" fill="#4CB3FF" opacity=".35"/>'
-         f'<circle cx="{cx0 + cw - 40}" cy="{cy0 + ch - 20}" r="90" fill="#B49BFF" opacity=".3"/></g>',
-         f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="10" fill="url(#acv)"/>']
-    x, y = cx0 + 28, cy0 + 28
-    for i, (n, etiqueta) in enumerate(cifras):
-        xi = x + i * 210
-        p.append(txt(xi, y + 44, n, R_FG, 44, 800, extra='letter-spacing="-1.5"'))
-        p.append(txt(xi, y + 70, etiqueta, "#E0E0E0", 14))
-    y += 100
-    for lin in lineas:
-        for l in lin:
-            y += 24
-            p.append(txt(x, y, l, "#F0F0F0", 15))
-        y += 12
-    defs = (f'<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532D"/>'
-            f'<stop offset="1" stop-color="#0C2D48"/></linearGradient>'
-            f'<linearGradient id="acv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>'
-            f'<stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>'
-            f'<clipPath id="acc"><rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="10"/></clipPath>')
-    return svg(W, H, "".join(p), "Acerca de Matthew Garay. " + " ".join(BIO), defs=defs)
-
-
-def svg_album(titulo, icono, colores, pistas, uid):
-    W, H = 430, 334
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_PANEL}"/>',
-         f'<rect width="{W}" height="140" rx="12" fill="url(#ab{uid})" opacity=".55"/>']
-    p.append(portada(22, 22, 100, icono, colores, f"al{uid}", 6))
-    # Botón de reproducción verde, como en las tarjetas de álbum de Spotify
-    p.append(f'<circle cx="{W - 44}" cy="{H - 44}" r="24" fill="{R_VERDE}"/>')
-    p.append(f'<path d="M{W - 50} {H - 56} L{W - 50} {H - 32} L{W - 32} {H - 44} Z" fill="{R_BG}"/>')
-    p.append(txt(140, 48, "Álbum • 2026", R_FG, 12.5, 600))
-    lineas = envolver(titulo, 20)
-    for i, linea in enumerate(lineas):
-        p.append(txt(138, 80 + i * 26, linea, R_FG, 24, 800, extra='letter-spacing="-.6"'))
-    p.append(txt(140, 80 + len(lineas) * 26 + 4, f"Matthew Garay  •  {len(pistas)} canciones", R_SUB, 12.5))
-    y = 166
-    for i, pista in enumerate(pistas, 1):
-        p.append(txt(36, y, i, R_SUB, 13.5, extra='text-anchor="end"'))
-        p.append(txt(54, y, pista, R_FG, 13.5))
-        y += 34
-    defs = (f'<linearGradient id="ab{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{colores[0]}"/>'
-            f'<stop offset="1" stop-color="{R_PANEL}"/></linearGradient>')
-    # margen transparente alrededor de la tarjeta: separa cada álbum de sus vecinos
-    m = 10
-    return svg(W + 2 * m, H + 2 * m, f'<g transform="translate({m} {m})">' + "".join(p) + "</g>",
-               f"{titulo}: " + ", ".join(pistas), defs=defs)
-
-
-def svg_discografia(albumes):
-    # Encabezado y álbumes en una sola imagen oscura de 2 columnas (cada álbum mide 450x354 con margen)
-    cabecera = [txt(32, 44, "Discografía", R_FG, 24, 800, extra='letter-spacing="-.5"'),
-                f'<rect x="714" y="18" width="134" height="34" rx="17" fill="none" stroke="{R_VERDE}" stroke-width="1.5"/>',
-                txt(781, 40, "Mostrar todo", R_VERDE, 13.5, 700, extra='text-anchor="middle"')]
-    W = 900
-    filas = (len(albumes) + 1) // 2
-    H = 70 + filas * 354
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
-         '<g transform="translate(10 0)">' + "".join(cabecera) + "</g>"]
-    for i, alb in enumerate(albumes):
-        x, y = (i % 2) * 450, 70 + (i // 2) * 354
-        p.append(alb.replace('<svg xmlns="http://www.w3.org/2000/svg" width="450" height="354"',
-                             f'<svg x="{x}" y="{y}" width="450" height="354"', 1))
-    return svg(W, H, "".join(p), "Discografía")
-
-
-def svg_seccion(titulo, subtitulo=""):
-    W, H = 880, 70
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>',
-         txt(32, 44, titulo, R_FG, 24, 800, extra='letter-spacing="-.5"')]
-    # botón "Mostrar todo" de Spotify, en verde y con contorno
-    p.append(f'<rect x="{W - 166}" y="18" width="134" height="34" rx="17" fill="none" stroke="{R_VERDE}" stroke-width="1.5"/>')
-    p.append(txt(W - 99, 40, "Mostrar todo", R_VERDE, 13.5, 700, extra='text-anchor="middle"'))
-    return svg(W, H, "".join(p), titulo)
-
-
-def svg_contacto_encabezado():
-    W, H = 880, 70
-    p = [txt(32, 44, "Contacto", R_FG, 24, 800, extra='letter-spacing="-.5"'),
-         txt(W - 32, 44, "Escríbeme o revisa mi trabajo", R_SUB, 13.5, extra='text-anchor="end"')]
-    return svg(W, H, "".join(p), "Contacto")
-
-
+# ================================================================ contacto y reproductor
 GMAIL_TRAZO = ("M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 "
                "1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145"
                "C21.69 2.28 24 3.434 24 5.457z")
-LINKEDIN_TRAZO = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046"
-                  "c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 "
-                  "2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 "
-                  "0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z")
+LINKEDIN_LETRAS = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046"
+                   "c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 "
+                   "2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z")
 
 
-def logo_gmail(x, y, t=28):
-    # icono oficial de Gmail (simple-icons), a tamaño t
-    return f'<g transform="translate({x} {y}) scale({t / 24:.4f})"><path fill="#EA4335" d="{GMAIL_TRAZO}"/></g>'
 
 
-def logo_linkedin(x, y, t=28):
-    # icono oficial de LinkedIn (simple-icons), a tamaño t
-    return (f'<g transform="translate({x} {y}) scale({t / 24:.4f})"><path fill="#0A66C2" fill-rule="evenodd" '
-            f'd="{LINKEDIN_TRAZO}"/></g>')
+def contacto_titulo():
+    l = Lienzo(64, "Contacto")
+    l.txt(32, 44, "Contacto", 24, 700, espaciado=-.4)
+    return l
 
 
-def svg_contacto_columna(etiqueta, valor, logo=None):
-    W, H = 432, 96
-    logo = logo or (logo_gmail if etiqueta == "Correo" else logo_linkedin)
-    p = [logo(24, 34, 28),
-         txt(68, 44, etiqueta, R_VERDE, 15, 700),
-         txt(68, 68, valor, R_FG, 14, 500)]
-    return svg(W, H, "".join(p), f"{etiqueta}: {valor}")
+def contacto_fila(clave, rotulo, valor):
+    l = Lienzo(64, f"{rotulo}: {valor}")
+    l.rect(24, 2, ANCHO - 48, 56, ELEVADO, 6)
+    if clave == "web":
+        l.add(portadas.logo(34, 10, 40, radio=90))
+    else:
+        l.rect(34, 10, 40, 40, BLANCO if clave == "correo" else "#0A66C2", 6)
+        t, c = (GMAIL_TRAZO, "#EA4335") if clave == "correo" else (LINKEDIN_LETRAS, BLANCO)
+        l.trazo(43, 19, t, c, caja=24, tam=22)
+    l.txt(90, 27, rotulo, 16, 600)
+    l.txt(90, 46, valor, 14.5, 400, GRIS)
+    l.trazo(820, 21, SALIR, GRIS, tam=18, relleno=False)
+    return l
 
 
-TECNOLOGIAS_CHIPS = ["Java", "Node.js", "Python", "C", "C#", "PowerShell", "React", "TypeScript", "HTML/CSS",
-                     "MySQL", "SQL Server", "Linux", "Windows", "Git", "PHP", "GitHub", "TeamViewer"]
+def barra(repo):
+    _, titulo, _, _, _, dibujo = PISTAS[0]
+    l = Lienzo(88, f"Reproduciendo: {titulo}, de {NOMBRE}", abajo=True, panel=False)
+    portadas.poner(l, dibujo, 16, 16, 56)
+    x = max(l.txt(86, 41, titulo, 15, 600), l.txt(86, 60, NOMBRE, 12.5, 400, GRIS))
+    l.circulo(x + 22, 44, 8, VERDE)
+    l.trazo(x + 14, 36, PALOMA, NEGRO, relleno=False, grosor=1.8)
+    cx, cy = ANCHO / 2, 32
+    l.trazo(cx - 94, cy - 9, ALEATORIO, VERDE, tam=18, relleno=False)
+    l.circulo(cx - 85, cy + 14, 1.8, VERDE)
+    l.trazo(cx - 52, cy - 9, ANTERIOR, GRIS, tam=18)
+    boton_play(l, cx, cy, 17, BLANCO, PAUSA)
+    l.trazo(cx + 34, cy - 9, SIGUIENTE, GRIS, tam=18)
+    l.trazo(cx + 76, cy - 9, REPETIR, GRIS, tam=18, relleno=False)
+    bx, bw = cx - 150, 300
+    l.rect(bx, 66, bw, 4, "#4D4D4D", 2)
+    l.rect(bx, 66, bw, 4, BLANCO, 2, 'class="a"')
+    l.estilos.append(".a{transform-box:fill-box;transform-origin:left;transform:scaleX(.6);animation:a 40s linear infinite}"
+                     "@keyframes a{from{transform:scaleX(.02)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.a{animation:none}}")
+    l.txt(bx - 10, 72, repo.get("_version") or "", 12, 400, GRIS, "der")
+    l.txt(bx + bw + 10, 72, f"{repo.get('_commits', 0)} commits", 12, 400, GRIS)
+    for i, (icono, color, relleno) in enumerate(((LETRAS, VERDE, True), (COLA, GRIS, False), (PANTALLA, GRIS, False), (VOLUMEN, GRIS, False))):
+        l.trazo(676 + i * 29, 24, icono, color, relleno=relleno)
+    l.rect(788, 30, 76, 4, "#4D4D4D", 2)
+    l.rect(788, 30, 54, 4, BLANCO, 2)
+    return l
 
 
-def svg_tecnologias():
-    W = 880
-    p = [txt(32, 50, "Tecnologías", R_FG, 24, 800, extra='letter-spacing="-.5"')]
-    x, y = 32, 84
-    for nombre in TECNOLOGIAS_CHIPS:
-        ancho = len(nombre) * 8.2 + 32
-        if x + ancho > W - 32:
-            x, y = 32, y + 42
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{ancho:.0f}" height="30" rx="15" fill="{R_PANEL}" stroke="{R_LINEA}"/>')
-        p.append(txt(x + ancho / 2, y + 20, nombre, R_FG, 13, 600, extra='text-anchor="middle"'))
-        x += ancho + 10
-    H = int(y + 30 + 24)
-    return svg(W, H, f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>' + "".join(p), "Tecnologías")
-
-def svg_creditos():
-    W = 880
-    grupos = [
-        ("Producido por", "Matthew Garay"),
-        ("Backend y bases de datos", "Node.js, Express, PHP, Python, Java, C, C#, MySQL, SQL Server"),
-        ("Frontend y UI", "React, TypeScript, JavaScript, Tailwind CSS, Vite, HTML/CSS, Bootstrap, Flutter"),
-        ("Infraestructura y soporte TI", "Windows, Windows Server, Linux, PowerShell, Batch, Git, TeamViewer, "
-         "AWS, Cisco Packet Tracer"),
-        ("Herramientas", "Git, GitHub, VS Code, Visual Studio, Postman, Power BI, Excel"),
-    ]
-    col_w = (W - 64 - 32) / 2
-    p = [txt(32, 50, "Créditos", R_FG, 24, 800, extra='letter-spacing="-.5"')]
-    alturas = [0, 0]
-    for i, (rol, valor) in enumerate(grupos):
-        c = i % 2
-        x = 32 + c * (col_w + 32)
-        y = 92 + alturas[c]  # primera fila justo debajo del título
-        p.append(txt(x, y, rol, R_FG, 15, 700))
-        lineas = envolver(valor, 54)
-        for j, l in enumerate(lineas):
-            p.append(txt(x, y + 22 + j * 19, l, R_SUB, 13.5))
-        alturas[c] += 22 + len(lineas) * 19 + 22
-    H = int(92 + max(alturas) + 6)
-    return svg(W, H, f'<rect width="{W}" height="{H}" rx="12" fill="{R_BG}"/>' + "".join(p), "Créditos: stack técnico")
-
-
-def svg_barra(n_proyectos, total_commits):
-    W, H = 880, 88
-    p = [f'<rect width="{W}" height="{H}" rx="12" fill="#000"/>',
-         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="#282828"/>']
-    # Reproduce WeftScan: portada del proyecto y su nombre
-    p.append(portada(16, 22, 44, "radar", ("#0F766E", "#062925"), "bar0", 5))
-    p.append(txt(72, 40, PROYECTO_REPRODUCIENDO, R_FG, 14, 600))
-    p.append(txt(72, 60, "Reproduciendo ahora", R_SUB, 12.5))
-    p.append(f'<path d="M158 33a6 6 0 0 1 9 0 6 6 0 0 1 9 0c0 6-9 12-9 12s-9-6-9-12z" fill="{R_VERDE}"/>')
-    cx = W / 2
-    p.append(f'<g stroke="{R_SUB}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-             f'<path d="M{cx - 100} 26h5l12 12h7M{cx - 100} 38h5l12-12h7M{cx - 80} 22l4 4-4 4M{cx - 80} 34l4 4-4 4" stroke="{R_VERDE}"/>'
-             f'<path d="M{cx - 44} 25v14M{cx - 30} 25l-11 7 11 7z" fill="{R_SUB}"/>'
-             f'<path d="M{cx + 44} 25v14M{cx + 30} 25l11 7-11 7z" fill="{R_SUB}"/>'
-             f'<path d="M{cx + 74} 30v-2a4 4 0 0 1 4-4h14l-3-3M{cx + 96} 34v2a4 4 0 0 1-4 4H{cx + 78}l3 3"/></g>')
-    p.append(f'<circle cx="{cx}" cy="32" r="16" fill="#fff"/><path d="M{cx - 5} 25v14M{cx + 5} 25v14" '
-             f'stroke="#000" stroke-width="3.2" stroke-linecap="round"/>')
-    bx, bw = cx - 170, 340
-    p.append(f'<rect x="{bx}" y="62" width="{bw}" height="4" rx="2" fill="#4D4D4D"/>')
-    p.append(f'<rect class="avance" x="{bx}" y="62" width="{bw}" height="4" rx="2" fill="#fff"/>')
-    p.append(txt(bx + bw + 12, 68, f"{total_commits} commits", R_SUB, 11))
-    vx = W - 150
-    p.append(f'<g fill="none" stroke="{R_SUB}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-             f'<path d="M{vx} 40h5l7 6V26l-7 6h-5z" fill="{R_SUB}"/><path d="M{vx + 17} 31a5 5 0 0 1 0 6"/></g>')
-    p.append(f'<rect x="{vx + 30}" y="34" width="96" height="4" rx="2" fill="#4D4D4D"/>')
-    p.append(f'<rect x="{vx + 30}" y="34" width="70" height="4" rx="2" fill="#fff"/>')
-    estilo = (".avance{transform-box:fill-box;transform-origin:left center;transform:scaleX(.62);"
-              "animation:avanzar 45s linear infinite}"
-              "@keyframes avanzar{from{transform:scaleX(.02)}to{transform:scaleX(1)}}"
-              "@media (prefers-reduced-motion:reduce){.avance{animation:none}}")
-    return svg(W, H, "".join(p), "Reproduciendo: Proyectos de Matthew Garay", estilo)
-
-
-# ================================================================ main
-def main():
-    SALIDA.mkdir(exist_ok=True)
-    # Solo se borran las pistas (su número cambia). tecnologias.svg y contacto-*.svg se editan a mano: no se tocan.
-    for viejo in SALIDA.glob("pista-*.svg"):
+# ================================================================ salida
+def generar(d, raiz=RAIZ):
+    """Escribe las piezas y el README en raiz. No usa la red: todo sale de d."""
+    salida = raiz / "assets"
+    salida.mkdir(parents=True, exist_ok=True)
+    for viejo in salida.glob("pista-*.svg"):  # el número de pistas cambia
         viejo.unlink()
-    d = cargar_datos()
     repos = d["repos"]
-    (SALIDA / "artista.svg").write_text(svg_artista(d), encoding="utf-8")
-    (SALIDA / "acerca.svg").write_text(svg_acerca(d, len(repos)), encoding="utf-8")
-    albumes = []
-    for i, (titulo, icono, colores, pistas) in enumerate(ALBUMES, 1):
-        albumes.append(svg_album(titulo, icono, colores, pistas, i))
-        (SALIDA / f"album-{i}.svg").write_text(albumes[-1], encoding="utf-8")
-    # una sola imagen de fondo oscuro: sin huecos claros entre álbumes en modo claro
-    (SALIDA / "discografia.svg").write_text(svg_discografia(albumes), encoding="utf-8")
-    (SALIDA / "creditos.svg").write_text(svg_creditos(), encoding="utf-8")
-    total = sum(repos.get(pista[0], {}).get("_commits", 0) for pista in PISTAS)
-    (SALIDA / "barra.svg").write_text(svg_barra(len(PISTAS), total), encoding="utf-8")
-    (SALIDA / "playlist.svg").write_text(svg_playlist(total), encoding="utf-8")
-    for i, pista in enumerate(PISTAS, 1):
-        (SALIDA / f"pista-{i:02d}.svg").write_text(svg_pista(i, pista, repos.get(pista[0], {})), encoding="utf-8")
-    (SALIDA / "resumen.svg").write_text(svg_resumen(d), encoding="utf-8")
-    (SALIDA / "contacto.svg").write_text(svg_contacto_encabezado(), encoding="utf-8")
-    print("listo:", d["commits_anio"], "commits,", d["contribuciones"], "contribuciones,", len(repos), "repos")
+    piezas = [("encabezado", encabezado(d), WEB), ("populares", populares(), None)]
+    piezas += [(f"pista-{i:02d}", pista(i, p, repos.get(p[0], {})), f"https://github.com/{USUARIO}/{p[0]}") for i, p in enumerate(PISTAS, 1)]
+    piezas += [("discografia", discografia(), None), ("letra", letra(), None), ("creditos", creditos(), None), ("resumen", resumen(d), None),
+               ("contacto", contacto_titulo(), None)]
+    piezas += [(f"contacto-{c}", contacto_fila(c, r, v), url) for c, r, v, url in CONTACTO]
+    piezas += [("barra", barra(repos.get(PISTAS[0][0], {})), None)]
+    lineas = []
+    for nombre, lienzo, url in piezas:
+        (salida / f"{nombre}.svg").write_text(lienzo.svg(), encoding="utf-8", newline="\n")
+        img = f'<img align="top" src="assets/{nombre}.svg" width="100%" alt="{escape(lienzo.etiqueta)}"/>'
+        lineas.append(f'<a href="{url}">{img}</a>' if url else img)
+    nota = ("<!-- Generado por scripts/generar.py: no lo edites a mano. Documentación en docs/README.es.md -->\n")
+    pie = (f'\n<p align="center"><sub><a href="docs/README.es.md">Cómo está hecho este perfil</a> &nbsp;·&nbsp; <a href="docs/README.md">How this profile is made</a></sub></p>\n')
+    (raiz / "README.md").write_text(nota + '<p align="center">\n' + "\n".join(lineas) + "\n</p>\n" + pie, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    main()
+    datos = cargar_datos()
+    generar(datos)
+    print("listo:", datos["commits_anio"], "commits,", datos["contribuciones"], "contribuciones,", len(datos["repos"]), "repos")
