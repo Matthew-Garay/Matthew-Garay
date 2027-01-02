@@ -72,10 +72,14 @@ def envolver(texto, tam, peso, maximo):
 
 
 class Lienzo:
-    """Una pieza del perfil. Las piezas se apilan sin huecos y forman una sola ventana."""
+    """Una pieza del perfil. Las piezas se apilan sin huecos y forman una sola ventana.
 
-    def __init__(self, alto, etiqueta, arriba=False, abajo=False, panel=True):
-        self.w, self.h, self.etiqueta = ANCHO, alto, etiqueta
+    tramo: parte del ancho que ocupa la pieza. Varias piezas en la misma fila permiten un enlace distinto en cada una;
+    todas dibujan con las coordenadas de la ventana completa.
+    """
+
+    def __init__(self, alto, etiqueta, arriba=False, abajo=False, panel=True, tramo=(0, ANCHO)):
+        self.tramo, self.h, self.etiqueta = tramo, alto, etiqueta
         self.partes, self.defs, self.estilos, self.letras, self._n = [], [], [], {}, 0
         # Solo la primera y la última pieza redondean las esquinas de la ventana.
         r, r2 = (12 if arriba else 0), (12 if abajo else 0)
@@ -114,7 +118,7 @@ class Lienzo:
         texto = str(texto)
         ancho = medir(texto, tam, peso, espaciado)
         x0 = x - {"izq": 0, "centro": ancho / 2, "der": ancho}[ancla]
-        if x0 < 0 or x0 + ancho > self.w:
+        if x0 < self.tramo[0] or x0 + ancho > self.tramo[1]:
             raise ValueError(f"El texto no cabe: {texto!r}")
         e, cx, usos = tam / EM, 0, []
         for gid, avance, dx in _componer(texto, peso):
@@ -137,5 +141,6 @@ class Lienzo:
         defs = "".join(f'<path id="{k}" d="{d}"/>' for k, d in self.letras.values()) + "".join(self.defs)
         estilo = f"<style>{''.join(self.estilos)}</style>" if self.estilos else ""
         # preserveAspectRatio="none": la pieza llena su caja exacta y no quedan rayas entre una y otra.
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" '
+        x, w = self.tramo[0], self.tramo[1] - self.tramo[0]
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{self.h}" viewBox="{x} 0 {w} {self.h}" '
                 f'preserveAspectRatio="none" role="img" aria-label="{escape(self.etiqueta)}">{estilo}<defs>{defs}</defs>{"".join(self.partes)}</svg>\n')

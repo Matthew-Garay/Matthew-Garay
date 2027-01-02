@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="Ver el perfil" width="846"></a><br>
-  <sub><b>Perfil</b> · página de artista y proyectos</sub>
+  <sub><b>Perfil</b> · página de artista y proyectos destacados</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>Proyectos</b> · portadas y últimos lanzamientos</sub>
 </p>
 
 <table>
@@ -71,7 +76,7 @@ Abre <code>scripts/generar.py</code> y edita la sección marcada <code>EDITA AQU
 
 | Qué | Dónde |
 | --- | --- |
-| Proyectos. El primero es la canción que suena | `PISTAS` |
+| Proyectos, cada uno con sus tecnologías y su botón. El primero suena; los cinco primeros van en Populares y los demás en la cuadrícula | `PISTAS` |
 | Biografía, que se muestra como letra | `LETRA` |
 | Álbumes: uno por área de trabajo, con sus canciones | `ALBUMES` |
 | Tecnologías, en texto | `CREDITOS` |

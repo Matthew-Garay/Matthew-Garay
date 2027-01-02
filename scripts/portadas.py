@@ -77,6 +77,12 @@ def precio():
             + _linea("M-4 31L18 24 34 40 50 34 66 60 82 54 104 78", "#22C55E", 5) + _puntos([(66, 60)], 7, "#FFF") + _puntos([(66, 60)], 3.4, "#22C55E"))
 
 
+def precio_clic():
+    return (_fondo("#16A34A") + '<path d="M14 26h40a8 8 0 0 1 6 2.6l22 22a5 5 0 0 1 0 7L60 80a8 8 0 0 1-6 2.6H14a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#FFF"/>'
+            '<circle cx="68" cy="50" r="5" fill="#16A34A"/>' + _linea("M20 42h30M20 56h14", "#14532D", 6)
+            + '<path d="M40 56l34 14-14 5 9 15-8 5-9-15-10 11z" fill="#0B1F12" stroke="#FFF" stroke-width="3" stroke-linejoin="round"/>')
+
+
 def museo():
     return (_fondo("#7F1D1D") + '<path d="M0 84h100v16H0z" fill="#3B0A0A"/><path d="M20 14h60v58H20z" fill="#D4A017"/><path d="M26 20h48v46H26z" fill="#FDE7B0"/>'
             '<circle cx="60" cy="34" r="8" fill="#E4572E"/><path d="M26 54q12-16 24-4t24-6v22H26z" fill="#1D5C63"/><path d="M26 61q16-9 48 0v5H26z" fill="#0F3438"/>')

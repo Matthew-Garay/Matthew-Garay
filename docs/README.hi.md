@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="प्रोफ़ाइल देखें" width="846"></a><br>
-  <sub><b>प्रोफ़ाइल</b> · कलाकार पेज और प्रोजेक्ट</sub>
+  <sub><b>प्रोफ़ाइल</b> · कलाकार पेज और चुने हुए प्रोजेक्ट</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>प्रोजेक्ट</b> · कवर और नए रिलीज़</sub>
 </p>
 
 <table>
@@ -71,7 +76,7 @@ git diff --stat
 
 | क्या | कहाँ |
 | --- | --- |
-| प्रोजेक्ट। पहला वह गाना है जो चल रहा है | `PISTAS` |
+| प्रोजेक्ट, हर एक अपनी तकनीकों और बटन के साथ। पहला चल रहा है; पहले पाँच Populares में और बाकी ग्रिड में दिखते हैं | `PISTAS` |
 | परिचय, जो बोल की तरह दिखता है | `LETRA` |
 | एल्बम: हर क्षेत्र के लिए एक, गानों के साथ | `ALBUMES` |
 | तकनीकें, टेक्स्ट में | `CREDITOS` |

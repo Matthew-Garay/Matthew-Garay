@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="View the profile" width="846"></a><br>
-  <sub><b>Profile</b> · artist page and projects</sub>
+  <sub><b>Profile</b> · artist page and featured projects</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>Projects</b> · covers and latest releases</sub>
 </p>
 
 <table>
@@ -71,7 +76,7 @@ Open <code>scripts/generar.py</code> and edit the section marked <code>EDITA AQU
 
 | What | Where |
 | --- | --- |
-| Projects. The first one is the song that plays | `PISTAS` |
+| Projects, each with its technologies and button. The first one plays; the first five go in Populares and the rest in the grid | `PISTAS` |
 | Bio, shown as lyrics | `LETRA` |
 | Albums: one per work area, with its songs | `ALBUMES` |
 | Technologies, as text | `CREDITOS` |

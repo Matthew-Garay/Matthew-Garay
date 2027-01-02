@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="Profil ansehen" width="846"></a><br>
-  <sub><b>Profil</b> · Künstlerseite und Projekte</sub>
+  <sub><b>Profil</b> · Künstlerseite und ausgewählte Projekte</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>Projekte</b> · Cover und neueste Versionen</sub>
 </p>
 
 <table>
@@ -71,7 +76,7 @@ git diff --stat
 
 | Was | Wo |
 | --- | --- |
-| Projekte. Das erste ist der laufende Song | `PISTAS` |
+| Projekte, jedes mit Technologien und Schaltfläche. Das erste läuft; die ersten fünf stehen in Populares, die übrigen im Raster | `PISTAS` |
 | Biografie, als Songtext dargestellt | `LETRA` |
 | Alben: eines pro Arbeitsbereich, mit Songs | `ALBUMES` |
 | Technologien, als Text | `CREDITOS` |

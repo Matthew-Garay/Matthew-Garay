@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="عرض الملف الشخصي" width="846"></a><br>
-  <sub><b>الملف الشخصي</b> · صفحة الفنان والمشاريع</sub>
+  <sub><b>الملف الشخصي</b> · صفحة الفنان والمشاريع المميزة</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>المشاريع</b> · الأغلفة وأحدث الإصدارات</sub>
 </p>
 
 <table>
@@ -89,7 +94,7 @@ git diff --stat
 
 | ماذا | أين |
 | --- | --- |
-| المشاريع. الأول هو الأغنية التي تُشغَّل | `PISTAS` |
+| المشاريع، لكل منها تقنياته وزره. الأول هو الذي يُشغَّل؛ والخمسة الأولى تظهر في Populares والبقية في الشبكة | `PISTAS` |
 | النبذة، وتظهر ككلمات أغنية | `LETRA` |
 | الألبومات: واحد لكل مجال عمل مع أغانيه | `ALBUMES` |
 | التقنيات كنص | `CREDITOS` |

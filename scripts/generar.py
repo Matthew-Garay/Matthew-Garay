@@ -6,7 +6,10 @@ Salida: README.md y la carpeta assets/
 Piezas, de arriba abajo (se apilan y forman una sola ventana):
   encabezado.svg   barra superior y página de artista
   populares.svg    título y columnas de la lista
-  pista-NN.svg     una fila por proyecto, con enlace a su repositorio
+  pista-NN.svg     una fila por proyecto destacado, con enlace a su repositorio
+  proyectos.svg    título de la cuadrícula; tarjeta-NN.svg, una portada por cada otro proyecto
+  accion-NN.svg    botón del proyecto: probar, descargar, ver la página o el código
+  lanzamientos.svg título; lanzamiento-N.svg, las últimas versiones publicadas
   discografia.svg  un álbum por área de trabajo
   letra.svg        biografía en karaoke
   creditos.svg     stack y tecnologías
@@ -39,21 +42,38 @@ NOMBRE = "Matthew Garay"
 TITULAR = "Ingeniero en Sistemas Computacionales"
 WEB = "https://matthewgaray.dev"
 
-# Repositorio, título, descripción, área, etiqueta de lenguaje y portada (función de portadas.py).
-# La primera pista es la que suena en el reproductor.
+# Repositorio, título, descripción, área, tecnologías, portada (función de portadas.py) y botón (texto y enlace).
+# Las primeras DESTACADAS salen en Populares y las demás en la cuadrícula. La primera suena en el reproductor.
+DESTACADAS = 5
+REPO = f"https://github.com/{USUARIO}/"
+PAGINA = f"https://{USUARIO.lower()}.github.io/"
 PISTAS = [
-    ("supportly", "Supportly", "Soporte remoto para Windows, sin cuentas", "Soporte técnico", "RUST", portadas.supportly),
-    ("rutas-cdmx", "Rutas CDMX", "Transporte público de la CDMX, sin conexión", "Programación", "TS", portadas.rutas),
-    ("WeftScan", "WeftScan", "Escáner de red y auditoría de seguridad", "Redes", "PY", portadas.weftscan),
-    ("simulador-terminal", "Simulador de terminal", "CMD, PowerShell y Linux sin riesgo", "Soporte técnico", "JS", portadas.simulador),
-    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC con un solo comando", "Soporte técnico", "PS", portadas.office),
-    ("SIDE-B", "SIDE-B", "Lo que suena en Windows, en un disco 3D", "Programación", "JS", portadas.side_b),
-    ("Portfolio-Matthew-Garay", "Matthew Garay OS", "Mi portafolio con forma de escritorio", "Programación", "JS", portadas.matthew_os),
-    ("MG-Toolkit", "MG Toolkit", "Limpieza y reparación de Windows 10 y 11", "Mantenimiento", "BAT", portadas.toolkit),
-    ("qr-studio", "QR Studio", "Generador de QR con logo y colores", "Programación", "JS", portadas.qr),
-    ("price-signal", "Price Signal", "Alertas de precios con extensión de Chrome", "Programación", "JS", portadas.precio),
-    ("museo-3d", "Museo 3D", "Museo de arte en el navegador con Three.js", "Programación", "HTML", portadas.museo),
-    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service sin avisos", "Mantenimiento", "PS", portadas.ags),
+    ("supportly", "Supportly", "Ve y controla otra PC con un código y una contraseña. Cifrado y sin cuentas.",
+     "Soporte técnico", "Tauri, Rust, WebRTC", portadas.supportly, ("Descargar", PAGINA + "supportly/")),
+    ("rutas-cdmx", "Rutas CDMX", "Planea viajes en Metro, Metrobús, Cablebús y más, sin conexión. Android e iOS.",
+     "Programación", "React Native, TypeScript, SQLite", portadas.rutas, ("Código", REPO + "rutas-cdmx")),
+    ("WeftScan", "WeftScan", "Encuentra cada equipo de la red, revisa sus puertos y avisa si entra un desconocido.",
+     "Redes", "Python, Scapy, Windows", portadas.weftscan, ("Descargar", REPO + "WeftScan/releases/latest")),
+    ("simulador-terminal", "Simulador de terminal", "Practica CMD, PowerShell y Linux con 45 retos y averías, sin tocar tu equipo.",
+     "Soporte técnico", "JavaScript, Node.js", portadas.simulador, ("Probar", PAGINA + "simulador-terminal/")),
+    ("Microsoft-Office-Installer", "Office Installer", "Instala Office LTSC 2024, 2021, 2019 o 2016 con un solo comando.",
+     "Soporte técnico", "PowerShell, Windows Forms", portadas.office, ("Página", PAGINA + "Microsoft-Office-Installer/")),
+    ("SIDE-B", "SIDE-B", "Lo que suena en Windows, en un disco 3D con letra en karaoke.",
+     "Programación", "Python, Three.js", portadas.side_b, ("Descargar", REPO + "SIDE-B/releases/latest")),
+    ("Portfolio-Matthew-Garay", "Matthew Garay OS", "Mi portafolio con forma de escritorio: ventanas, terminal y juegos.",
+     "Programación", "JavaScript, CSS", portadas.matthew_os, ("Probar", WEB)),
+    ("MG-Toolkit", "MG Toolkit", "Limpieza, reparación y diagnóstico de Windows en un solo archivo.",
+     "Mantenimiento", "Batch, PowerShell", portadas.toolkit, ("Descargar", REPO + "MG-Toolkit/releases/latest")),
+    ("qr-studio", "QR Studio", "Códigos QR con logo y colores, en PNG, SVG, PDF y EPS.",
+     "Programación", "JavaScript, PWA", portadas.qr, ("Probar", PAGINA + "qr-studio/")),
+    ("price-signal", "Price Signal", "Avisa cuando baja un precio, con extensión de Chrome y bot.",
+     "Programación", "JavaScript, Python", portadas.precio, ("Página", PAGINA + "price-signal/")),
+    ("price-desk", "Price Desk", "Elige un precio con un clic en la tienda y te avisa cuando cambia.",
+     "Programación", "JavaScript, Chrome", portadas.precio_clic, ("Código", REPO + "price-desk")),
+    ("museo-3d", "Museo 3D", "Dos salas con 25 obras maestras a tamaño real, en el navegador.",
+     "Programación", "Three.js, WebGL", portadas.museo, ("Probar", PAGINA + "museo-3d/")),
+    ("Adobe-Genuine-Service-AGS-Alert", "Adobe AGS Alert", "Desactiva Adobe Genuine Service y lo mantiene desactivado.",
+     "Mantenimiento", "PowerShell", portadas.ags, ("Código", REPO + "Adobe-Genuine-Service-AGS-Alert")),
 ]
 
 LETRA = [
@@ -153,11 +173,14 @@ def cargar_datos():
     for nombre in nombres:
         d = graphql("""query($o:String!,$n:String!){repository(owner:$o,name:$n){
             defaultBranchRef{target{... on Commit{history{totalCount}}}}
-            latestRelease{tagName}}}""",
+            latestRelease{tagName publishedAt url}}}""",
                     o=USUARIO, n=nombre)["repository"]
         ref = d["defaultBranchRef"]
         nombres[nombre]["_commits"] = ref["target"]["history"]["totalCount"] if ref else 0
-        nombres[nombre]["_version"] = (d["latestRelease"] or {}).get("tagName")
+        lanzamiento = d["latestRelease"] or {}
+        # las etiquetas que no son versiones (datos-…) no se muestran
+        if lanzamiento.get("tagName", "").startswith("v"):
+            nombres[nombre].update(_version=lanzamiento["tagName"], _lanzado=lanzamiento["publishedAt"], _url=lanzamiento["url"])
 
     # lenguajes por bytes
     bytes_lenguaje = Counter()
@@ -197,6 +220,10 @@ CAMPANA = "M8 1.8a4.3 4.3 0 0 0-4.3 4.3v3.2L2.2 12h11.6l-1.5-2.7V6.1A4.3 4.3 0 0
 AMIGOS = "M6 7.5A2.7 2.7 0 1 0 6 2.1a2.7 2.7 0 0 0 0 5.4zM1.2 13.8c0-2.6 2-4.3 4.8-4.3s4.8 1.7 4.8 4.3zM10.8 2.4a2.7 2.7 0 0 1 0 4.9M12.3 9.9c1.5.6 2.5 1.9 2.5 3.9"
 EXPLORAR = "M2 6.5h12M3.3 6.5l.9 7.5h7.6l.9-7.5M4.2 4h7.6M5.4 1.7h5.2"
 SALIR = "M6 3H3v10h10v-3M9 2.5h4.5V7M13.5 2.5L7.5 8.5"
+BAJAR = "M8 1.8v8.4M4.5 7L8 10.5 11.5 7M2.5 14h11"
+CODIGO = "M5.3 4L1.5 8l3.8 4M10.7 4l3.8 4-3.8 4"
+ATRAS = "M10.5 2L4.5 8l6 6"
+ADELANTE = "M5.5 2l6 6-6 6"
 PALOMA = "M4.7 8.3l2.3 2.3 4.4-4.8"
 LETRAS = "M10.7 1.6a3.3 3.3 0 0 1 3.7 5.3 3.3 3.3 0 0 1-4.7.2L3.2 13.6 2 12.4 8.7 6a3.3 3.3 0 0 1 2-4.4z"
 COLA = "M1.5 3.2h13v3.6h-13zM1.5 10h13M1.5 13.3h13"
@@ -237,7 +264,10 @@ def encabezado(d):
     l.rect(0, 12, ANCHO, 52, NEGRO)
     l.rect(MARGEN, 0, ANCHO - 2 * MARGEN, 20, NEGRO)
     # barra superior
-    l.add(portadas.logo(20, 14, 36))
+    for i in range(3):
+        l.circulo(28 + i * 7, 32, 2, GRIS)
+    l.trazo(70, 23, ATRAS, GRIS, tam=18, relleno=False)
+    l.trazo(104, 23, ADELANTE, "#6A6A6A", tam=18, relleno=False)
     l.circulo(238, 32, 22, ELEVADO)
     l.trazo(227, 21, CASA, BLANCO, tam=22)
     l.rect(268, 10, 372, 44, ELEVADO, 22)
@@ -247,9 +277,9 @@ def encabezado(d):
     l.trazo(604, 22, EXPLORAR, GRIS, tam=20, relleno=False)
     l.trazo(742, 23, CAMPANA, GRIS, tam=18, relleno=False)
     l.trazo(780, 23, AMIGOS, GRIS, tam=18, relleno=False)
-    l.circulo(840, 32, 22, ELEVADO)
-    l.circulo(840, 32, 15, "#E2683C")
-    l.txt(840, 37, "M", 14, 700, NEGRO, "centro")
+    l.circulo(838, 32, 25, ELEVADO)
+    l.circulo(838, 32, 20, BLANCO)
+    l.add(portadas.logo(821, 15, 34, None))
 
     # portada del artista: el logo como monumento en el atardecer del portafolio
     y0, yh = 64, 318
@@ -281,18 +311,52 @@ def encabezado(d):
     return l
 
 
-# columnas de la lista
-COL = {"num": 44, "img": 58, "titulo": 120, "area": 504, "fecha": 642, "fin": 848}
+# columnas de la lista; el botón va en su propia pieza, a partir de CORTE
+COL = {"num": 44, "img": 58, "titulo": 152, "area": 446, "fecha": 568, "fin": 712}
+CORTE = 724
 # GitHub reserva un renglón de 21 px por imagen en el teléfono: una fila más baja dejaría una raya entre piezas.
 FILA = 68
+ALTO_PISTA = 112
+
+
+def lineas_justas(texto, tam, ancho, maximo):
+    lineas = envolver(texto, tam, 400, ancho)
+    if len(lineas) > maximo:
+        raise ValueError(f"La descripción ocupa más de {maximo} líneas: {texto!r}")
+    return lineas
+
+
+def etiquetas(l, x, y, tecnologias, color):
+    for t in tecnologias.split(", "):
+        w = medir(t, 11.5, 600) + 16
+        l.rect(x, y, w, 20, color, 10)
+        l.txt(x + w / 2, y + 14, t, 11.5, 600, "#DEDEDE", "centro")
+        x += w + 5
+
+
+def boton(l, x, cy, texto, ancla="izq"):
+    """Botón de un proyecto. Verde si se puede usar en el navegador; los demás, con borde."""
+    icono, lleno = {"Probar": (PLAY, True), "Descargar": (BAJAR, False), "Página": (SALIR, False), "Código": (CODIGO, False)}[texto]
+    w = medir(texto, 13.5, 700) + 46
+    x = x - w if ancla == "der" else x
+    color = NEGRO if texto == "Probar" else BLANCO
+    l.rect(x + .5, cy - 15.5, w - 1, 31, VERDE if texto == "Probar" else "none", 15.5, "" if texto == "Probar" else 'stroke="#7C7C7C"')
+    l.trazo(x + 14, cy - 6.5, icono, color, tam=13, relleno=lleno, grosor=1.8)
+    l.txt(x + 32, cy + 5, texto, 13.5, 700, color)
+
+
+def titulo_seccion(texto, etiqueta, alto=FILA, tramo=(0, ANCHO)):
+    l = Lienzo(alto, etiqueta, tramo=tramo)
+    l.txt(32, alto - 24, texto, 24, 700, espaciado=-.4)
+    return l
 
 
 def populares():
-    l = Lienzo(92, "Populares: proyectos públicos")
+    l = Lienzo(92, "Populares: proyectos destacados")
     l.txt(32, 34, "Populares", 24, 700, espaciado=-.4)
     y = 72
     l.txt(COL["num"], y, "#", 14, 400, GRIS, "der")
-    for clave, t in (("titulo", "Título"), ("area", "Álbum"), ("fecha", "Actualizado")):
+    for clave, t in (("img", "Título"), ("area", "Álbum"), ("fecha", "Actualizado")):
         l.txt(COL[clave], y, t, 14, 400, GRIS)
     l.txt(COL["fin"], y, "Commits", 14, 400, GRIS, "der")
     l.rect(24, 84, ANCHO - 48, 1, REALCE)
@@ -300,30 +364,83 @@ def populares():
 
 
 def pista(i, datos, repo):
-    _, titulo, desc, area, lenguaje, dibujo = datos
-    l = Lienzo(FILA, f"{i}. {titulo}: {desc}")
+    """Fila de Populares: devuelve la pieza del repositorio y la del botón."""
+    _, titulo, desc, area, tecnologias, dibujo, (accion, _) = datos
+    l = Lienzo(ALTO_PISTA, f"{i}. {titulo}: {desc} {tecnologias}", tramo=(0, CORTE))
+    b = Lienzo(ALTO_PISTA, f"{accion}: {titulo}", tramo=(CORTE, ANCHO))
     suena = i == 1
     if suena:
-        l.rect(16, 1, ANCHO - 32, FILA - 2, REALCE, 4)
-        ecualizador(l, 29, 26)
+        for pieza in (l, b):
+            pieza.rect(16, 2, ANCHO - 32, ALTO_PISTA - 4, REALCE, 6)
+        ecualizador(l, 29, 48)
     else:
-        l.txt(COL["num"], 39.5, i, 16, 400, GRIS, "der")
-    portadas.poner(l, dibujo, COL["img"], 10, 48)
-    x = l.txt(COL["titulo"], 30, titulo, 17, 500, VERDE if suena else BLANCO)
-    version = repo.get("_version") or ""
-    if version.startswith("v"):  # las etiquetas que no son versiones (datos-…) no se muestran
+        l.txt(COL["num"], 61, i, 16, 400, GRIS, "der")
+    portadas.poner(l, dibujo, COL["img"], 16, 80)
+    x = l.txt(COL["titulo"], 30, titulo, 18, 600, VERDE if suena else BLANCO)
+    version = repo.get("_version")
+    if version:
         w = medir(version, 11, 600) + 14
         l.rect(x + 8.5, 15.5, w, 18, "none", 9, 'stroke="#7C7C7C"')
         l.txt(x + 8.5 + w / 2, 28.3, version, 11, 600, GRIS, "centro")
-    w = medir(lenguaje, 9, 700) + 8
-    l.rect(COL["titulo"], 39.5, w, 15, GRIS, 2)
-    l.txt(COL["titulo"] + w / 2, 50.3, lenguaje, 9, 700, NEGRO, "centro")
-    x = COL["titulo"] + w + 6
-    l.txt(x, 52, recortar(desc, 14.5, 400, COL["area"] - 14 - x), 14.5, 400, GRIS)
-    l.txt(COL["area"], 39, area, 14.5, 400, GRIS)
+    for j, linea in enumerate(lineas_justas(desc, 14, COL["area"] - 12 - COL["titulo"], 2)):
+        l.txt(COL["titulo"], 50 + j * 18, linea, 14, 400, GRIS)
+    etiquetas(l, COL["titulo"], 78, tecnologias, "#404040" if suena else REALCE)
+    l.txt(COL["area"], 61, area, 14.5, 400, GRIS)
     if repo.get("pushed_at"):
-        l.txt(COL["fecha"], 39, fecha_corta(fecha_local(repo["pushed_at"])), 14.5, 400, GRIS)
-    l.txt(COL["fin"], 39, miles(repo.get("_commits", 0)), 14.5, 400, GRIS, "der")
+        l.txt(COL["fecha"], 61, fecha_corta(fecha_local(repo["pushed_at"])), 14.5, 400, GRIS)
+    l.txt(COL["fin"], 61, miles(repo.get("_commits", 0)), 14.5, 400, GRIS, "der")
+    boton(b, 848, 56, accion, "der")
+    return l, b
+
+
+def tramo_columna(i, columnas):
+    """Columna i de una fila: su tramo llega al borde de la ventana en los extremos. Devuelve tramo, x y ancho."""
+    w = (ANCHO - 48) / columnas
+    x = 24 + i * w
+    return (0 if i == 0 else round(x), ANCHO if i == columnas - 1 else round(x + w)), x, w
+
+
+def tarjeta(i, datos, repo):
+    """Portada de la cuadrícula: devuelve la pieza del repositorio y la del botón."""
+    _, titulo, desc, area, tecnologias, dibujo, (accion, _) = datos
+    tramo, x, w = tramo_columna(i % 4, 4)
+    l = Lienzo(360, f"{titulo}: {desc} {tecnologias}", tramo=tramo)
+    b = Lienzo(FILA, f"{accion}: {titulo}", tramo=tramo)
+    x, w = x + 8, w - 16
+    portadas.poner(l, dibujo, x, 4, w, 6)
+    l.txt(x, 224, titulo, 17, 700)
+    l.txt(x, 244, " • ".join(t for t in (repo.get("_version"), area) if t), 13.5, 400, GRIS)
+    for j, linea in enumerate(lineas_justas(desc, 13.5, w, 3)):
+        l.txt(x, 267 + j * 18, linea, 13.5, 400, "#DEDEDE")
+    etiquetas(l, x, 316, tecnologias, REALCE)
+    if repo.get("pushed_at"):
+        l.txt(x, 355, f"{fecha_corta(fecha_local(repo['pushed_at']))} • {miles(repo.get('_commits', 0))} commits", 12.5, 400, GRIS)
+    boton(b, x, 26, accion)
+    return l, b
+
+
+def ver_todos():
+    l = Lienzo(FILA, "Ver todos los repositorios", tramo=(CORTE, ANCHO))
+    l.txt(ANCHO - 32, FILA - 25, "Ver todos", 14, 700, GRIS, "der")
+    return l
+
+
+def ultimos_lanzamientos(repos):
+    """Las seis versiones más recientes: (pista, repositorio)."""
+    con_version = [(p, repos[p[0]]) for p in PISTAS if repos.get(p[0], {}).get("_lanzado")]
+    return sorted(con_version, key=lambda c: c[1]["_lanzado"], reverse=True)[:6]
+
+
+def lanzamiento(i, datos, repo):
+    _, titulo, _, _, _, dibujo, _ = datos
+    version, dia = repo["_version"], fecha_corta(fecha_local(repo["_lanzado"]))
+    tramo, x, w = tramo_columna(i % 3, 3)
+    l = Lienzo(76, f"{titulo} {version}, {dia}", tramo=tramo)
+    x, w = x + 8, w - 16
+    l.rect(x, 4, w, 64, REALCE, 6)
+    portadas.poner(l, dibujo, x, 4, 64, 6)
+    l.txt(x + 78, 32, titulo, 15.5, 700)
+    l.txt(x + 78, 52, f"{version} • {dia}", 13.5, 400, GRIS)
     return l
 
 
@@ -463,13 +580,6 @@ LINKEDIN_LETRAS = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-
 
 
 
-
-def contacto_titulo():
-    l = Lienzo(FILA, "Contacto")
-    l.txt(32, 44, "Contacto", 24, 700, espaciado=-.4)
-    return l
-
-
 def contacto_fila(clave, rotulo, valor):
     l = Lienzo(FILA, f"{rotulo}: {valor}")
     l.rect(24, 2, ANCHO - 48, 60, ELEVADO, 6)
@@ -486,7 +596,7 @@ def contacto_fila(clave, rotulo, valor):
 
 
 def barra(repo):
-    _, titulo, _, _, _, dibujo = PISTAS[0]
+    titulo, dibujo = PISTAS[0][1], PISTAS[0][5]
     l = Lienzo(88, f"Reproduciendo: {titulo}, de {NOMBRE}", abajo=True, panel=False)
     portadas.poner(l, dibujo, 16, 16, 56)
     x = max(l.txt(86, 41, titulo, 15, 600), l.txt(86, 60, NOMBRE, 12.5, 400, GRIS))
@@ -518,23 +628,42 @@ def generar(d, raiz=RAIZ):
     """Escribe las piezas y el README en raiz. No usa la red: todo sale de d."""
     salida = raiz / "assets"
     salida.mkdir(parents=True, exist_ok=True)
-    for viejo in salida.glob("pista-*.svg"):  # el número de pistas cambia
-        viejo.unlink()
     repos = d["repos"]
     piezas = [("encabezado", encabezado(d), WEB), ("populares", populares(), None)]
-    piezas += [(f"pista-{i:02d}", pista(i, p, repos.get(p[0], {})), f"https://github.com/{USUARIO}/{p[0]}") for i, p in enumerate(PISTAS, 1)]
+    for i, p in enumerate(PISTAS[:DESTACADAS], 1):
+        fila, accion = pista(i, p, repos.get(p[0], {}))
+        piezas += [(f"pista-{i:02d}", fila, REPO + p[0]), (f"accion-{i:02d}", accion, p[6][1])]
+    piezas += [("proyectos", titulo_seccion("Más proyectos", "Más proyectos", tramo=(0, CORTE)), None),
+               ("ver-todos", ver_todos(), f"https://github.com/{USUARIO}?tab=repositories")]
+    resto = list(enumerate(PISTAS[DESTACADAS:], DESTACADAS + 1))
+    for k in range(0, len(resto), 4):
+        fila = [(i, p, tarjeta(i - DESTACADAS - 1, p, repos.get(p[0], {}))) for i, p in resto[k:k + 4]]
+        piezas += [(f"tarjeta-{i:02d}", t[0], REPO + p[0]) for i, p, t in fila]
+        piezas += [(f"accion-{i:02d}", t[1], p[6][1]) for i, p, t in fila]
+    nuevos = ultimos_lanzamientos(repos)
+    nuevos = nuevos[:len(nuevos) // 3 * 3]  # solo filas completas
+    if nuevos:
+        piezas.append(("lanzamientos", titulo_seccion("Últimos lanzamientos", "Últimos lanzamientos"), None))
+        piezas += [(f"lanzamiento-{i + 1}", lanzamiento(i, p, r), r["_url"]) for i, (p, r) in enumerate(nuevos)]
     piezas += [("discografia", discografia(), None), ("letra", letra(), None), ("creditos", creditos(), None), ("resumen", resumen(d), None),
-               ("contacto", contacto_titulo(), None)]
+               ("contacto", titulo_seccion("Contacto", "Contacto"), None)]
     piezas += [(f"contacto-{c}", contacto_fila(c, r, v), url) for c, r, v, url in CONTACTO]
     piezas += [("barra", barra(repos.get(PISTAS[0][0], {})), None)]
-    lineas = []
+    html = ""
     for nombre, lienzo, url in piezas:
         (salida / f"{nombre}.svg").write_text(lienzo.svg(), encoding="utf-8", newline="\n")
-        img = f'<img align="top" src="assets/{nombre}.svg" width="100%" alt="{escape(lienzo.etiqueta)}"/>'
-        lineas.append(f'<a href="{url}">{img}</a>' if url else img)
+        x0, x1 = lienzo.tramo
+        ancho = int((x1 - x0) / ANCHO * 1e6) / 1e4  # hacia abajo: si la fila pasara de 100 %, saltaría de renglón
+        img = f'<img align="top" src="assets/{nombre}.svg" width="{ancho:g}%" alt="{escape(lienzo.etiqueta)}"/>'
+        html += f'<a href="{url}">{img}</a>' if url else img
+        html += "\n" if x1 == ANCHO else ""  # un salto entre piezas de la misma fila dejaría un hueco
+    actuales = {f"{nombre}.svg" for nombre, _, _ in piezas}
+    for viejo in salida.glob("*.svg"):  # el número de piezas cambia
+        if viejo.name not in actuales:
+            viejo.unlink()
     nota = ("<!-- Generado por scripts/generar.py: no lo edites a mano. Documentación en docs/README.es.md -->\n")
     pie = (f'\n<p align="center"><sub><a href="docs/README.es.md">Cómo está hecho este perfil</a> &nbsp;·&nbsp; <a href="docs/README.md">How this profile is made</a></sub></p>\n')
-    (raiz / "README.md").write_text(nota + '<p align="center">\n' + "\n".join(lineas) + "\n</p>\n" + pie, encoding="utf-8", newline="\n")
+    (raiz / "README.md").write_text(nota + '<p align="center">\n' + html + "</p>\n" + pie, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

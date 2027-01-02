@@ -2,6 +2,20 @@
 
 Cambios importantes del perfil. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2027-01-02
+
+### Añadido
+
+- Cada proyecto muestra su descripción completa, sus tecnologías y un botón propio: Probar, Descargar, Página o Código.
+- Cuadrícula «Más proyectos» con portadas grandes y enlace a todos los repositorios.
+- «Últimos lanzamientos»: las seis versiones más recientes, que se renuevan solas cada domingo.
+- Price Desk en la lista de proyectos.
+
+### Cambiado
+
+- El logo MG ocupa el lugar de la «M» en la barra superior.
+- Populares muestra los cinco proyectos destacados.
+
 ## 2027-01-01
 
 ### Añadido

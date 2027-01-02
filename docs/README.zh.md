@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="查看主页" width="846"></a><br>
-  <sub><b>主页</b> · 艺人页面与项目</sub>
+  <sub><b>主页</b> · 艺人页面与精选项目</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>项目</b> · 封面与最新版本</sub>
 </p>
 
 <table>
@@ -71,7 +76,7 @@ git diff --stat
 
 | 内容 | 位置 |
 | --- | --- |
-| 项目。第一个是正在播放的歌曲 | `PISTAS` |
+| 项目，各有技术标签和按钮。第一个正在播放；前五个显示在 Populares，其余显示在网格中 | `PISTAS` |
 | 个人简介，以歌词形式显示 | `LETRA` |
 | 专辑：每个工作领域一张，包含歌曲 | `ALBUMES` |
 | 技术栈（文字） | `CREDITOS` |

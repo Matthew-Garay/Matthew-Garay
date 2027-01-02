@@ -14,7 +14,12 @@
 
 <p align="center">
   <a href="https://github.com/Matthew-Garay"><img src="capturas/perfil.webp" alt="Voir le profil" width="846"></a><br>
-  <sub><b>Profil</b> · page d’artiste et projets</sub>
+  <sub><b>Profil</b> · page d’artiste et projets à la une</sub>
+</p>
+
+<p align="center">
+  <img src="capturas/proyectos.webp" alt="" width="846"><br>
+  <sub><b>Projets</b> · pochettes et dernières versions</sub>
 </p>
 
 <table>
@@ -71,7 +76,7 @@ Ouvrez <code>scripts/generar.py</code> et modifiez la section <code>EDITA AQUÍ<
 
 | Quoi | Où |
 | --- | --- |
-| Projets. Le premier est la chanson en cours | `PISTAS` |
+| Projets, chacun avec ses technologies et son bouton. Le premier est en lecture ; les cinq premiers vont dans Populares, les autres dans la grille | `PISTAS` |
 | Biographie, affichée comme des paroles | `LETRA` |
 | Albums : un par domaine, avec ses chansons | `ALBUMES` |
 | Technologies, en texte | `CREDITOS` |

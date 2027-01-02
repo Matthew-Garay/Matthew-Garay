@@ -32,7 +32,8 @@ class Perfil(unittest.TestCase):
         return raiz, (raiz / "README.md").read_text(encoding="utf-8")
 
     def test_piezas_validas_y_sin_sobrantes(self):
-        completo = {p[0]: {"_commits": 1234, "_version": "v10.20.30", "pushed_at": "2026-12-31T05:00:00Z"} for p in generar.PISTAS}
+        completo = {p[0]: {"_commits": 1234, "_version": "v10.20.30", "_lanzado": "2026-12-31T05:00:00Z",
+                          "_url": "https://x/releases/v10", "pushed_at": "2026-12-31T05:00:00Z"} for p in generar.PISTAS}
         for repos in (completo, {}):  # también si la API no devuelve un repositorio
             raiz, readme = self.generar(repos)
             usadas = re.findall(r'src="assets/([^"]+)"', readme)
@@ -43,8 +44,14 @@ class Perfil(unittest.TestCase):
 
     def test_cada_proyecto_y_contacto_tiene_enlace(self):
         _, readme = self.generar({})
-        for url in [f"https://github.com/{generar.USUARIO}/{p[0]}" for p in generar.PISTAS] + [c[3] for c in generar.CONTACTO]:
+        for url in [f"https://github.com/{generar.USUARIO}/{p[0]}" for p in generar.PISTAS] + [p[6][1] for p in generar.PISTAS] + [c[3] for c in generar.CONTACTO]:
             self.assertIn(f'<a href="{url}">', readme)
+
+    def test_cada_fila_llena_el_ancho_sin_pasarse(self):
+        _, readme = self.generar({})
+        for fila in re.findall(r"^.*<img.*$", readme, re.M):
+            total = sum(float(a) for a in re.findall(r'width="([\d.]+)%"', fila))
+            self.assertTrue(99.99 <= total <= 100, f"{total} %: {fila[:90]}")
 
     def test_fecha_en_hora_de_mexico(self):
         self.assertEqual(generar.fecha_local("2027-01-01T05:30:00Z"), date(2026, 12, 31))
