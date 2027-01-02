@@ -282,7 +282,9 @@ def encabezado(d):
 
 
 # columnas de la lista
-COL = {"num": 44, "img": 60, "titulo": 114, "area": 492, "fecha": 634, "fin": 848}
+COL = {"num": 44, "img": 58, "titulo": 120, "area": 504, "fecha": 642, "fin": 848}
+# GitHub reserva un renglón de 21 px por imagen en el teléfono: una fila más baja dejaría una raya entre piezas.
+FILA = 68
 
 
 def populares():
@@ -299,29 +301,29 @@ def populares():
 
 def pista(i, datos, repo):
     _, titulo, desc, area, lenguaje, dibujo = datos
-    l = Lienzo(58, f"{i}. {titulo}: {desc}")
+    l = Lienzo(FILA, f"{i}. {titulo}: {desc}")
     suena = i == 1
     if suena:
-        l.rect(16, 1, ANCHO - 32, 56, REALCE, 4)
-        ecualizador(l, 29, 21)
+        l.rect(16, 1, ANCHO - 32, FILA - 2, REALCE, 4)
+        ecualizador(l, 29, 26)
     else:
-        l.txt(COL["num"], 34, i, 16, 400, GRIS, "der")
-    portadas.poner(l, dibujo, COL["img"], 9, 40)
-    x = l.txt(COL["titulo"], 26, titulo, 16, 500, VERDE if suena else BLANCO)
+        l.txt(COL["num"], 39.5, i, 16, 400, GRIS, "der")
+    portadas.poner(l, dibujo, COL["img"], 10, 48)
+    x = l.txt(COL["titulo"], 30, titulo, 17, 500, VERDE if suena else BLANCO)
     version = repo.get("_version") or ""
     if version.startswith("v"):  # las etiquetas que no son versiones (datos-…) no se muestran
         w = medir(version, 11, 600) + 14
-        l.rect(x + 8.5, 12.5, w, 18, "none", 9, 'stroke="#7C7C7C"')
-        l.txt(x + 8.5 + w / 2, 25.3, version, 11, 600, GRIS, "centro")
+        l.rect(x + 8.5, 15.5, w, 18, "none", 9, 'stroke="#7C7C7C"')
+        l.txt(x + 8.5 + w / 2, 28.3, version, 11, 600, GRIS, "centro")
     w = medir(lenguaje, 9, 700) + 8
-    l.rect(COL["titulo"], 33.5, w, 14, GRIS, 2)
-    l.txt(COL["titulo"] + w / 2, 43.7, lenguaje, 9, 700, NEGRO, "centro")
+    l.rect(COL["titulo"], 39.5, w, 15, GRIS, 2)
+    l.txt(COL["titulo"] + w / 2, 50.3, lenguaje, 9, 700, NEGRO, "centro")
     x = COL["titulo"] + w + 6
-    l.txt(x, 45.5, recortar(desc, 14, 400, COL["area"] - 14 - x), 14, 400, GRIS)
-    l.txt(COL["area"], 34, area, 14, 400, GRIS)
+    l.txt(x, 52, recortar(desc, 14.5, 400, COL["area"] - 14 - x), 14.5, 400, GRIS)
+    l.txt(COL["area"], 39, area, 14.5, 400, GRIS)
     if repo.get("pushed_at"):
-        l.txt(COL["fecha"], 34, fecha_corta(fecha_local(repo["pushed_at"])), 14, 400, GRIS)
-    l.txt(COL["fin"], 34, miles(repo.get("_commits", 0)), 14, 400, GRIS, "der")
+        l.txt(COL["fecha"], 39, fecha_corta(fecha_local(repo["pushed_at"])), 14.5, 400, GRIS)
+    l.txt(COL["fin"], 39, miles(repo.get("_commits", 0)), 14.5, 400, GRIS, "der")
     return l
 
 
@@ -463,23 +465,23 @@ LINKEDIN_LETRAS = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-
 
 
 def contacto_titulo():
-    l = Lienzo(64, "Contacto")
+    l = Lienzo(FILA, "Contacto")
     l.txt(32, 44, "Contacto", 24, 700, espaciado=-.4)
     return l
 
 
 def contacto_fila(clave, rotulo, valor):
-    l = Lienzo(64, f"{rotulo}: {valor}")
-    l.rect(24, 2, ANCHO - 48, 56, ELEVADO, 6)
+    l = Lienzo(FILA, f"{rotulo}: {valor}")
+    l.rect(24, 2, ANCHO - 48, 60, ELEVADO, 6)
     if clave == "web":
-        l.add(portadas.logo(34, 10, 40, radio=90))
+        l.add(portadas.logo(34, 12, 40, radio=90))
     else:
-        l.rect(34, 10, 40, 40, BLANCO if clave == "correo" else "#0A66C2", 6)
+        l.rect(34, 12, 40, 40, BLANCO if clave == "correo" else "#0A66C2", 6)
         t, c = (GMAIL_TRAZO, "#EA4335") if clave == "correo" else (LINKEDIN_LETRAS, BLANCO)
-        l.trazo(43, 19, t, c, caja=24, tam=22)
-    l.txt(90, 27, rotulo, 16, 600)
-    l.txt(90, 46, valor, 14.5, 400, GRIS)
-    l.trazo(820, 21, SALIR, GRIS, tam=18, relleno=False)
+        l.trazo(43, 21, t, c, caja=24, tam=22)
+    l.txt(90, 29, rotulo, 16, 600)
+    l.txt(90, 48, valor, 14.5, 400, GRIS)
+    l.trazo(820, 23, SALIR, GRIS, tam=18, relleno=False)
     return l
 
 

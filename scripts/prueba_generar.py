@@ -38,7 +38,8 @@ class Perfil(unittest.TestCase):
             usadas = re.findall(r'src="assets/([^"]+)"', readme)
             self.assertEqual(sorted(usadas), sorted(f.name for f in (raiz / "assets").iterdir()))
             for f in (raiz / "assets").iterdir():
-                ET.parse(f)
+                alto = int(ET.parse(f).getroot().get("height"))
+                self.assertGreaterEqual(alto, generar.FILA, f.name)  # más baja deja rayas en el teléfono
 
     def test_cada_proyecto_y_contacto_tiene_enlace(self):
         _, readme = self.generar({})
