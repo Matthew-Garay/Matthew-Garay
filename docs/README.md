@@ -103,16 +103,17 @@ Fork the repository and give it the same name as your GitHub user. Change <code>
 
 ```text
 Matthew-Garay/
-├── README.md                   profile page (generated)
-├── assets/                     images of the profile (generated)
-├── scripts/generar.py          reads the API and builds the pieces
-├── scripts/lienzo.py           turns text into outlines and writes the SVG
-├── scripts/portadas.py         covers of the projects and albums
-├── scripts/tecnologias.json    technology icons
-├── scripts/prueba_generar.py   tests, with no network
-├── scripts/fuente/             Figtree font and its licence
-├── docs/                       this documentation, in 7 languages
-└── .github/workflows/ci.yml    tests and link check on every push
+├── README.md                           profile page (generated)
+├── assets/                             images of the profile (generated)
+├── scripts/generar.py                  reads the API and builds the pieces
+├── scripts/lienzo.py                   turns text into outlines and writes the SVG
+├── scripts/portadas.py                 covers of the projects and albums
+├── scripts/tecnologias.json            technology icons
+├── scripts/prueba_generar.py           tests, with no network
+├── scripts/fuente/                     Figtree font and its licence
+├── docs/                               this documentation, in 7 languages
+├── .github/workflows/ci.yml            tests and link check on every push
+└── .github/workflows/actualizar.yml    updates the figures every Sunday
 ```
 
 ## FAQ
@@ -127,7 +128,7 @@ Yes. Commits, versions, dates, languages and streak come from the GitHub API on 
 <details>
 <summary><b>Does it update by itself?</b></summary>
 
-No. Run the script when you want new figures.
+Yes, every Sunday, with a GitHub Actions workflow (<code>.github/workflows/actualizar.yml</code>). To update it at any other time, open <b>Actions → Actualizar cifras → Run workflow</b> or run the script.
 
 </details>
 

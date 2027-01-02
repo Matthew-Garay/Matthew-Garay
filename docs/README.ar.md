@@ -135,16 +135,17 @@ git diff --stat
 
 ```text
 Matthew-Garay/
-├── README.md                   صفحة الملف الشخصي (مولّدة)
-├── assets/                     صور الملف الشخصي (مولّدة)
-├── scripts/generar.py          يقرأ الواجهة البرمجية ويجمع الأجزاء
-├── scripts/lienzo.py           يحوّل النص إلى مسارات ويكتب SVG
-├── scripts/portadas.py         أغلفة المشاريع والألبومات
-├── scripts/tecnologias.json    أيقونات التقنيات
-├── scripts/prueba_generar.py   اختبارات دون اتصال
-├── scripts/fuente/             خط Figtree ورخصته
-├── docs/                       هذا التوثيق بسبع لغات
-└── .github/workflows/ci.yml    اختبارات وفحص للروابط مع كل push
+├── README.md                           صفحة الملف الشخصي (مولّدة)
+├── assets/                             صور الملف الشخصي (مولّدة)
+├── scripts/generar.py                  يقرأ الواجهة البرمجية ويجمع الأجزاء
+├── scripts/lienzo.py                   يحوّل النص إلى مسارات ويكتب SVG
+├── scripts/portadas.py                 أغلفة المشاريع والألبومات
+├── scripts/tecnologias.json            أيقونات التقنيات
+├── scripts/prueba_generar.py           اختبارات دون اتصال
+├── scripts/fuente/                     خط Figtree ورخصته
+├── docs/                               هذا التوثيق بسبع لغات
+├── .github/workflows/ci.yml            اختبارات وفحص للروابط مع كل push
+└── .github/workflows/actualizar.yml    يحدّث الأرقام كل يوم أحد
 ```
 
 <div dir="rtl" align="right">
@@ -161,7 +162,7 @@ Matthew-Garay/
 <details>
 <summary><b>هل يتحدّث تلقائيًا؟</b></summary>
 
-لا. شغّل السكربت عندما تريد أرقامًا جديدة.
+نعم، كل يوم أحد عبر GitHub Actions (<code>.github/workflows/actualizar.yml</code>). للتحديث في أي وقت آخر افتح <b>Actions → Actualizar cifras → Run workflow</b> أو شغّل السكربت.
 
 </details>
 

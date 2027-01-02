@@ -103,16 +103,17 @@ Fork 本仓库，并把仓库名改成你的 GitHub 用户名。修改 <code>USU
 
 ```text
 Matthew-Garay/
-├── README.md                   主页（自动生成）
-├── assets/                     主页图片（自动生成）
-├── scripts/generar.py          读取 API 并组装各部分
-├── scripts/lienzo.py           把文字转换为路径并写出 SVG
-├── scripts/portadas.py         项目和专辑的封面
-├── scripts/tecnologias.json    技术图标
-├── scripts/prueba_generar.py   测试，无需联网
-├── scripts/fuente/             Figtree 字体及其许可证
-├── docs/                       本文档，共 7 种语言
-└── .github/workflows/ci.yml    每次推送时运行测试并检查链接
+├── README.md                           主页（自动生成）
+├── assets/                             主页图片（自动生成）
+├── scripts/generar.py                  读取 API 并组装各部分
+├── scripts/lienzo.py                   把文字转换为路径并写出 SVG
+├── scripts/portadas.py                 项目和专辑的封面
+├── scripts/tecnologias.json            技术图标
+├── scripts/prueba_generar.py           测试，无需联网
+├── scripts/fuente/                     Figtree 字体及其许可证
+├── docs/                               本文档，共 7 种语言
+├── .github/workflows/ci.yml            每次推送时运行测试并检查链接
+└── .github/workflows/actualizar.yml    每周日更新数据
 ```
 
 ## 常见问题
@@ -127,7 +128,7 @@ Matthew-Garay/
 <details>
 <summary><b>会自动更新吗？</b></summary>
 
-不会。需要新数据时请运行脚本。
+会。GitHub Actions 工作流（<code>.github/workflows/actualizar.yml</code>）每周日自动更新。想随时更新，请打开 <b>Actions → Actualizar cifras → Run workflow</b>，或运行脚本。
 
 </details>
 

@@ -2,6 +2,16 @@
 
 Cambios importantes del perfil. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2027-01-01
+
+### Añadido
+
+- Las cifras se actualizan solas cada domingo con GitHub Actions (`.github/workflows/actualizar.yml`).
+
+### Cambiado
+
+- Filas más altas: ya no quedan rayas entre piezas en el teléfono.
+
 ## 2026-12-31
 
 ### Añadido

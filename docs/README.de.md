@@ -103,16 +103,17 @@ Das Repository forken und ihm denselben Namen wie dem eigenen GitHub-Konto geben
 
 ```text
 Matthew-Garay/
-├── README.md                   Profilseite (generiert)
-├── assets/                     Bilder des Profils (generiert)
-├── scripts/generar.py          liest die API und baut die Elemente
-├── scripts/lienzo.py           wandelt Text in Pfade um und schreibt das SVG
-├── scripts/portadas.py         Cover der Projekte und Alben
-├── scripts/tecnologias.json    Technologie-Icons
-├── scripts/prueba_generar.py   Tests, ohne Netzwerk
-├── scripts/fuente/             Schrift Figtree und ihre Lizenz
-├── docs/                       diese Dokumentation, in 7 Sprachen
-└── .github/workflows/ci.yml    Tests und Linkprüfung bei jedem Push
+├── README.md                           Profilseite (generiert)
+├── assets/                             Bilder des Profils (generiert)
+├── scripts/generar.py                  liest die API und baut die Elemente
+├── scripts/lienzo.py                   wandelt Text in Pfade um und schreibt das SVG
+├── scripts/portadas.py                 Cover der Projekte und Alben
+├── scripts/tecnologias.json            Technologie-Icons
+├── scripts/prueba_generar.py           Tests, ohne Netzwerk
+├── scripts/fuente/                     Schrift Figtree und ihre Lizenz
+├── docs/                               diese Dokumentation, in 7 Sprachen
+├── .github/workflows/ci.yml            Tests und Linkprüfung bei jedem Push
+└── .github/workflows/actualizar.yml    aktualisiert die Zahlen jeden Sonntag
 ```
 
 ## Häufige Fragen
@@ -127,7 +128,7 @@ Ja. Commits, Versionen, Daten, Sprachen und Serie stammen aus der GitHub-API vom
 <details>
 <summary><b>Aktualisiert es sich von selbst?</b></summary>
 
-Nein. Das Skript ausführen, wenn neue Zahlen gewünscht sind.
+Ja, jeden Sonntag, mit einem GitHub-Actions-Workflow (<code>.github/workflows/actualizar.yml</code>). Für eine Aktualisierung zwischendurch <b>Actions → Actualizar cifras → Run workflow</b> öffnen oder das Skript ausführen.
 
 </details>
 

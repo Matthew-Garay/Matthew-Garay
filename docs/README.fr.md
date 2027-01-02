@@ -103,16 +103,17 @@ Faites un fork et donnez au dépôt le même nom que votre compte GitHub. Modifi
 
 ```text
 Matthew-Garay/
-├── README.md                   page du profil (générée)
-├── assets/                     images du profil (générées)
-├── scripts/generar.py          lit l’API et assemble les éléments
-├── scripts/lienzo.py           convertit le texte en tracés et écrit le SVG
-├── scripts/portadas.py         pochettes des projets et des albums
-├── scripts/tecnologias.json    icônes des technologies
-├── scripts/prueba_generar.py   tests, sans réseau
-├── scripts/fuente/             police Figtree et sa licence
-├── docs/                       cette documentation, en 7 langues
-└── .github/workflows/ci.yml    tests et vérification des liens à chaque push
+├── README.md                           page du profil (générée)
+├── assets/                             images du profil (générées)
+├── scripts/generar.py                  lit l’API et assemble les éléments
+├── scripts/lienzo.py                   convertit le texte en tracés et écrit le SVG
+├── scripts/portadas.py                 pochettes des projets et des albums
+├── scripts/tecnologias.json            icônes des technologies
+├── scripts/prueba_generar.py           tests, sans réseau
+├── scripts/fuente/                     police Figtree et sa licence
+├── docs/                               cette documentation, en 7 langues
+├── .github/workflows/ci.yml            tests et vérification des liens à chaque push
+└── .github/workflows/actualizar.yml    actualise les chiffres chaque dimanche
 ```
 
 ## Questions fréquentes
@@ -127,7 +128,7 @@ Oui. Commits, versions, dates, langages et série viennent de l’API GitHub le 
 <details>
 <summary><b>Se met-il à jour tout seul ?</b></summary>
 
-Non. Lancez le script quand vous voulez de nouveaux chiffres.
+Oui, chaque dimanche, grâce à un workflow GitHub Actions (<code>.github/workflows/actualizar.yml</code>). Pour l’actualiser à un autre moment, ouvrez <b>Actions → Actualizar cifras → Run workflow</b> ou lancez le script.
 
 </details>
 

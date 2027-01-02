@@ -103,16 +103,17 @@ Haz un fork y ponle al repositorio el mismo nombre que tu usuario de GitHub. Cam
 
 ```text
 Matthew-Garay/
-├── README.md                   página del perfil (generada)
-├── assets/                     imágenes del perfil (generadas)
-├── scripts/generar.py          lee la API y arma las piezas
-├── scripts/lienzo.py           convierte el texto en trazos y escribe el SVG
-├── scripts/portadas.py         portadas de los proyectos y álbumes
-├── scripts/tecnologias.json    iconos de las tecnologías
-├── scripts/prueba_generar.py   pruebas, sin red
-├── scripts/fuente/             fuente Figtree y su licencia
-├── docs/                       esta documentación, en 7 idiomas
-└── .github/workflows/ci.yml    pruebas y revisión de enlaces en cada push
+├── README.md                           página del perfil (generada)
+├── assets/                             imágenes del perfil (generadas)
+├── scripts/generar.py                  lee la API y arma las piezas
+├── scripts/lienzo.py                   convierte el texto en trazos y escribe el SVG
+├── scripts/portadas.py                 portadas de los proyectos y álbumes
+├── scripts/tecnologias.json            iconos de las tecnologías
+├── scripts/prueba_generar.py           pruebas, sin red
+├── scripts/fuente/                     fuente Figtree y su licencia
+├── docs/                               esta documentación, en 7 idiomas
+├── .github/workflows/ci.yml            pruebas y revisión de enlaces en cada push
+└── .github/workflows/actualizar.yml    actualiza las cifras cada domingo
 ```
 
 ## Preguntas frecuentes
@@ -127,7 +128,7 @@ Sí. Commits, versiones, fechas, lenguajes y racha salen de la API de GitHub el 
 <details>
 <summary><b>¿Se actualiza solo?</b></summary>
 
-No. Ejecuta el script cuando quieras cifras nuevas.
+Sí, cada domingo, con un flujo de GitHub Actions (<code>.github/workflows/actualizar.yml</code>). Para actualizarlo en otro momento, abre <b>Actions → Actualizar cifras → Run workflow</b> o ejecuta el script.
 
 </details>
 

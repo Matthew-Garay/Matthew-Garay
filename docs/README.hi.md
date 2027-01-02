@@ -103,16 +103,17 @@ Fork करें और रिपॉज़िटरी का नाम अप�
 
 ```text
 Matthew-Garay/
-├── README.md                   प्रोफ़ाइल पेज (अपने-आप बना)
-├── assets/                     प्रोफ़ाइल की इमेज (अपने-आप बनीं)
-├── scripts/generar.py          API पढ़ता है और हिस्से जोड़ता है
-├── scripts/lienzo.py           टेक्स्ट को पाथ में बदलता है और SVG लिखता है
-├── scripts/portadas.py         प्रोजेक्ट और एल्बम के कवर
-├── scripts/tecnologias.json    तकनीकों के आइकन
-├── scripts/prueba_generar.py   टेस्ट, बिना नेटवर्क के
-├── scripts/fuente/             Figtree फ़ॉन्ट और उसका लाइसेंस
-├── docs/                       यह दस्तावेज़, 7 भाषाओं में
-└── .github/workflows/ci.yml    हर push पर टेस्ट और लिंक की जाँच
+├── README.md                           प्रोफ़ाइल पेज (अपने-आप बना)
+├── assets/                             प्रोफ़ाइल की इमेज (अपने-आप बनीं)
+├── scripts/generar.py                  API पढ़ता है और हिस्से जोड़ता है
+├── scripts/lienzo.py                   टेक्स्ट को पाथ में बदलता है और SVG लिखता है
+├── scripts/portadas.py                 प्रोजेक्ट और एल्बम के कवर
+├── scripts/tecnologias.json            तकनीकों के आइकन
+├── scripts/prueba_generar.py           टेस्ट, बिना नेटवर्क के
+├── scripts/fuente/                     Figtree फ़ॉन्ट और उसका लाइसेंस
+├── docs/                               यह दस्तावेज़, 7 भाषाओं में
+├── .github/workflows/ci.yml            हर push पर टेस्ट और लिंक की जाँच
+└── .github/workflows/actualizar.yml    हर रविवार आँकड़े अपडेट करता है
 ```
 
 ## अक्सर पूछे जाने वाले प्रश्न
@@ -127,7 +128,7 @@ Matthew-Garay/
 <details>
 <summary><b>क्या यह अपने-आप अपडेट होती है?</b></summary>
 
-नहीं। जब नए आँकड़े चाहिए हों, तब स्क्रिप्ट चलाएँ।
+हाँ, हर रविवार, GitHub Actions वर्कफ़्लो (<code>.github/workflows/actualizar.yml</code>) से। किसी और समय अपडेट करने के लिए <b>Actions → Actualizar cifras → Run workflow</b> खोलें या स्क्रिप्ट चलाएँ।
 
 </details>
 
