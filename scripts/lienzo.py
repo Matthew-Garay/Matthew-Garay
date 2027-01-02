@@ -142,5 +142,5 @@ class Lienzo:
         estilo = f"<style>{''.join(self.estilos)}</style>" if self.estilos else ""
         # preserveAspectRatio="none": la pieza llena su caja exacta y no quedan rayas entre una y otra.
         x, w = self.tramo[0], self.tramo[1] - self.tramo[0]
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{self.h}" viewBox="{x} 0 {w} {self.h}" '
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{self.h}" viewBox="{x:g} 0 {w:g} {self.h}" '
                 f'preserveAspectRatio="none" role="img" aria-label="{escape(self.etiqueta)}">{estilo}<defs>{defs}</defs>{"".join(self.partes)}</svg>\n')

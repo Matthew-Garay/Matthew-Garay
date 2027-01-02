@@ -312,8 +312,8 @@ def encabezado(d):
 
 
 # columnas de la lista; el botón va en su propia pieza, a partir de CORTE
-COL = {"num": 44, "img": 58, "titulo": 152, "area": 446, "fecha": 568, "fin": 712}
-CORTE = 724
+COL = {"num": 44, "img": 58, "titulo": 152, "area": 438, "fecha": 554, "fin": 694}
+CORTE = 704  # 80 %
 # GitHub reserva un renglón de 21 px por imagen en el teléfono: una fila más baja dejaría una raya entre piezas.
 FILA = 68
 ALTO_PISTA = 112
@@ -393,20 +393,21 @@ def pista(i, datos, repo):
     return l, b
 
 
-def tramo_columna(i, columnas):
-    """Columna i de una fila: su tramo llega al borde de la ventana en los extremos. Devuelve tramo, x y ancho."""
-    w = (ANCHO - 48) / columnas
-    x = 24 + i * w
-    return (0 if i == 0 else round(x), ANCHO if i == columnas - 1 else round(x + w)), x, w
+def columna(i, columnas, w):
+    """Columna i de una fila con contenido de ancho w. Devuelve el tramo y la x del contenido.
+
+    Los tramos son iguales: con anchos distintos, el navegador redondea distinto la altura y deja una raya entre filas.
+    """
+    return (i * ANCHO / columnas, (i + 1) * ANCHO / columnas), 32 + i * (ANCHO - 64 - w) / (columnas - 1)
 
 
 def tarjeta(i, datos, repo):
     """Portada de la cuadrícula: devuelve la pieza del repositorio y la del botón."""
     _, titulo, desc, area, tecnologias, dibujo, (accion, _) = datos
-    tramo, x, w = tramo_columna(i % 4, 4)
+    w = 188
+    tramo, x = columna(i % 4, 4, w)
     l = Lienzo(360, f"{titulo}: {desc} {tecnologias}", tramo=tramo)
     b = Lienzo(FILA, f"{accion}: {titulo}", tramo=tramo)
-    x, w = x + 8, w - 16
     portadas.poner(l, dibujo, x, 4, w, 6)
     l.txt(x, 224, titulo, 17, 700)
     l.txt(x, 244, " • ".join(t for t in (repo.get("_version"), area) if t), 13.5, 400, GRIS)
@@ -434,9 +435,9 @@ def ultimos_lanzamientos(repos):
 def lanzamiento(i, datos, repo):
     _, titulo, _, _, _, dibujo, _ = datos
     version, dia = repo["_version"], fecha_corta(fecha_local(repo["_lanzado"]))
-    tramo, x, w = tramo_columna(i % 3, 3)
+    w = 260
+    tramo, x = columna(i % 3, 3, w)
     l = Lienzo(76, f"{titulo} {version}, {dia}", tramo=tramo)
-    x, w = x + 8, w - 16
     l.rect(x, 4, w, 64, REALCE, 6)
     portadas.poner(l, dibujo, x, 4, 64, 6)
     l.txt(x + 78, 32, titulo, 15.5, 700)
